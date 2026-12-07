@@ -14,11 +14,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   
-  <!-- Include the new Product Data Table -->
+  <!-- Product Data Table -->
   <script src="products.js"></script>
 
   <style>
-    /* ... [YOUR ENTIRE CSS REMAINS EXACTLY THE SAME] ... */
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
@@ -390,6 +389,7 @@
       position: relative;
       flex-shrink: 0;
       transform: translateZ(20px);
+      transition: background-image 0.3s ease;
     }
     .product-badge {
       position: absolute;
@@ -455,7 +455,13 @@
       font-family: 'Inter', sans-serif;
     }
 
-    .color-swatches { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    /* ============ COLOR SWATCHES (FIXED) ============ */
+    .color-swatches { 
+      display: flex; 
+      gap: 8px; 
+      margin-bottom: 14px; 
+      flex-wrap: wrap; 
+    }
     .swatch {
       width: 28px;
       height: 28px;
@@ -463,7 +469,9 @@
       border: 2px solid transparent;
       cursor: pointer;
       transition: border 0.2s, transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1), inset 0 -2px 3px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15), inset 0 -2px 3px rgba(0,0,0,0.2);
+      display: inline-block;
+      background-color: #ccc; /* Fallback if color fails */
     }
     .swatch:hover { transform: scale(1.12); }
     .swatch.active {
@@ -482,6 +490,56 @@
       gap: 6px;
     }
     .product-shipping i { color: var(--accent); font-size: 0.7rem; }
+
+    /* ============ PRODUCT CARD QTY SELECTOR ============ */
+    .qty-selector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      background: #f8f5f1;
+      border-radius: 40px;
+      padding: 4px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .qty-btn-sm {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid #e4ddd6;
+      background: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: var(--ink);
+      transition: all 0.2s;
+    }
+    .qty-btn-sm:hover {
+      background: var(--ink);
+      color: white;
+      border-color: var(--ink);
+    }
+    .qty-input {
+      width: 30px;
+      text-align: center;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      -moz-appearance: textfield;
+    }
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
 
     .btn-add {
       background: #f2eee9;
@@ -978,7 +1036,6 @@
           <span class="stars">★★★★★</span> Read verified reviews <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i>
         </a>
 
-        <!-- Empty container: JS will populate this -->
         <div class="product-grid" id="rugsGrid" style="margin-top: 36px;"></div>
       </section>
 
@@ -987,7 +1044,6 @@
         <h2><i class="fas fa-couch"></i> Furnishings & decor</h2>
         <p class="section-desc">Seasonal accents and elegant candle holders to complete your space.</p>
         
-        <!-- Empty container: JS will populate this -->
         <div class="product-grid" id="furnishingsGrid"></div>
       </section>
 
@@ -996,7 +1052,6 @@
         <h2><i class="fas fa-gem"></i> Home capes · Four Hands</h2>
         <p class="section-desc">Premium Four Hands pieces. Complimentary white glove delivery on orders over $2,000.</p>
         
-        <!-- Empty container: JS will populate this -->
         <div class="product-grid" id="homecapesGrid"></div>
       </section>
 
@@ -1264,7 +1319,7 @@
     })();
 
     /* ============================================================
-       LIVE REVIEW COUNT SYNC (reads from feedback.html storage)
+       LIVE REVIEW COUNT SYNC
        ============================================================ */
     (function syncReviewTeaser() {
       try {
@@ -1285,13 +1340,12 @@
     })();
 
     /* ============================================================
-       DYNAMIC PRODUCT RENDERING (Replaces hardcoded HTML)
+       DYNAMIC PRODUCT RENDERING
        ============================================================ */
     function renderGrid(categoryKeyword, containerId) {
       const container = document.getElementById(containerId);
       if (!container) return;
       
-      // Make sure CKNS_PRODUCTS is loaded from products.js
       if (typeof CKNS_PRODUCTS === 'undefined') {
         console.error('Product data table not loaded.');
         return;
@@ -1300,9 +1354,9 @@
       const filtered = CKNS_PRODUCTS.filter(p => p.category.includes(categoryKeyword));
       
       container.innerHTML = filtered.map(product => {
-        // Build color swatches
+        // Build color swatches with inline background colors
         const swatchesHtml = product.colors.map((c, i) => 
-          `<div class="swatch ${i===0?'active':''}" style="background-color:${c}" data-color="${c}"></div>`
+          `<div class="swatch ${i===0?'active':''}" style="background-color:${c.hex}" data-color="${c.hex}" data-img="${c.img}" data-name="${c.name}" title="${c.name}"></div>`
         ).join('');
 
         // Build price
@@ -1317,12 +1371,10 @@
           badgeHtml = `<span class="product-badge ${isSale ? 'sale' : ''}">${product.badge}</span>`;
         }
 
-        // Note: We wrap the content in an <a> tag, but the Add to Cart button intercepts the click 
-        // using event.preventDefault() so it doesn't navigate away.
         return `
-          <div class="product-card" data-id="${product.id}" data-brand="${product.brand}" data-name="${product.name}" data-price="${product.price}" data-img="${product.img}" data-colors='${JSON.stringify(product.colors)}'>
+          <div class="product-card" data-id="${product.id}" data-brand="${product.brand}" data-name="${product.name}" data-price="${product.price}" data-img="${product.img}">
             <a href="product.html?id=${product.id}" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; height:100%;">
-              <div class="product-img" style="background-image: url('${product.img}');">
+              <div class="product-img" style="background-image: url('${product.img}');" id="img-${product.id}">
                 ${badgeHtml}
               </div>
               <div class="product-info">
@@ -1331,6 +1383,14 @@
                 <div class="product-price">${priceHtml}</div>
                 <div class="color-swatches" data-product="${product.id}">${swatchesHtml}</div>
                 <div class="product-shipping"><i class="fas fa-truck"></i> ${product.shipping}</div>
+                
+                <!-- Quantity Selector -->
+                <div class="qty-selector">
+                  <button class="qty-btn-sm" onclick="event.preventDefault(); changeQty(this, -1)"><i class="fas fa-minus"></i></button>
+                  <input type="number" class="qty-input" value="1" min="1" readonly>
+                  <button class="qty-btn-sm" onclick="event.preventDefault(); changeQty(this, 1)"><i class="fas fa-plus"></i></button>
+                </div>
+
                 <button class="btn-add" onclick="event.preventDefault(); addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
               </div>
             </a>
@@ -1344,8 +1404,20 @@
           swatch.addEventListener('click', (e) => {
             e.preventDefault(); // Stop link navigation
             e.stopPropagation(); // Stop card click
+            
+            // Update active class
             swatchContainer.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
             swatch.classList.add('active');
+
+            // CHANGE THE IMAGE
+            const newImgUrl = swatch.dataset.img;
+            const card = swatch.closest('.product-card');
+            const imgDiv = card.querySelector('.product-img');
+            if (newImgUrl && imgDiv) {
+              imgDiv.style.backgroundImage = `url('${newImgUrl}')`;
+              // Update the card's data-img so if they add to cart, it uses the current color's image
+              card.dataset.img = newImgUrl;
+            }
           });
         });
       });
@@ -1377,9 +1449,19 @@
     renderGrid("Furnishings & decor", "furnishingsGrid");
     renderGrid("Home capes", "homecapesGrid");
 
+    /* ============================================================
+       QUANTITY LOGIC
+       ============================================================ */
+    function changeQty(btn, delta) {
+      const input = btn.parentElement.querySelector('.qty-input');
+      let val = parseInt(input.value) || 1;
+      val += delta;
+      if (val < 1) val = 1;
+      input.value = val;
+    }
 
     /* ============================================================
-       EXISTING SITE LOGIC
+       CART LOGIC
        ============================================================ */
     let cart = [];
     let cartCount = 0;
@@ -1391,17 +1473,26 @@
       const brand = card.dataset.brand;
       const name = card.dataset.name;
       const price = parseFloat(card.dataset.price);
-      const img = card.dataset.img;
+      const img = card.dataset.img; 
+      
       const activeSwatch = card.querySelector('.swatch.active');
       const color = activeSwatch ? activeSwatch.dataset.color : '#ccc';
-      const colorName = activeSwatch ? getColorName(activeSwatch.dataset.color) : 'Default';
+      const colorName = activeSwatch ? activeSwatch.dataset.name : 'Default';
+      
+      const qtyInput = card.querySelector('.qty-input');
+      const qtyToAdd = qtyInput ? parseInt(qtyInput.value) : 1;
 
       const existing = cart.find(item => item.id === id && item.color === color);
-      if (existing) existing.qty += 1;
-      else cart.push({ id, brand, name, price, img, color, colorName, qty: 1 });
+      if (existing) {
+        existing.qty += qtyToAdd;
+      } else {
+        cart.push({ id, brand, name, price, img, color, colorName, qty: qtyToAdd });
+      }
+
+      if (qtyInput) qtyInput.value = 1;
 
       updateCartUI();
-      showToast(`${brand} ${name} added`);
+      showToast(`${qtyToAdd}x ${brand} ${name} added`);
     }
 
     function removeFromCart(index) { cart.splice(index, 1); updateCartUI(); }
@@ -1451,25 +1542,6 @@
           </div>
         </div>
       `).join('');
-    }
-
-    function getColorName(hex) {
-      const names = {
-        '#d4c5b0': 'Natural', '#b8a88a': 'Sand', '#8b7b6b': 'Taupe', '#5e5548': 'Walnut',
-        '#e8d8c8': 'Cream', '#c4b5a5': 'Oat', '#9b8b7a': 'Stone', '#6b5d50': 'Mocha',
-        '#c9b8a8': 'Beige', '#a89480': 'Camel', '#7d6b5a': 'Cocoa', '#4d4038': 'Espresso',
-        '#d9c8b0': 'Wheat', '#b89f80': 'Honey', '#8a6f50': 'Chestnut', '#5a4a3a': 'Dark Oak',
-        '#4a4a4a': 'Charcoal', '#6b6b6b': 'Slate', '#8b8b8b': 'Ash', '#a8a8a8': 'Pewter',
-        '#b8a0c0': 'Lavender', '#9a80a0': 'Mauve', '#7a6080': 'Plum', '#5a4060': 'Deep Purple',
-        '#d4a830': 'Gold', '#c89828': 'Amber', '#a87818': 'Bronze', '#885810': 'Copper',
-        '#5a7a5a': 'Pine', '#3a5a3a': 'Forest', '#2a4a2a': 'Evergreen', '#1a3a1a': 'Deep Green',
-        '#8b2020': 'Cranberry', '#6b1818': 'Merlot', '#4b1010': 'Burgundy', '#3b0808': 'Maroon',
-        '#2e2e2e': 'Black', '#4a3a2a': 'Brown', '#3a2a1a': 'Dark Brown', '#1a0a00': 'Ebony',
-        '#8b6b4a': 'Oak', '#7a5a3a': 'Rustic', '#6a4a2a': 'Wormwood', '#5a3a1a': 'Dark Rustic',
-        '#e0d8c8': 'Ivory', '#d0c8b8': 'Linen', '#c0b8a8': 'Flax', '#b0a898': 'Dune',
-        '#f0e8d8': 'White', '#e0d8c8': 'Alabaster', '#d0c8b8': 'Bone', '#c0b8a8': 'Parchment'
-      };
-      return names[hex] || 'Custom';
     }
 
     const cartSidebar = document.getElementById('cartSidebar');
