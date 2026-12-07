@@ -4,12 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CKNS · catalogue · real estate & deco</title>
+  
+  <!-- Custom Browser Icon (Favicon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e2b2c'/><text x='50' y='55' font-family='Georgia, serif' font-size='45' fill='%239b7b5c' font-weight='bold' text-anchor='middle' dominant-baseline='middle'>C</text></svg>">
+  
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <!-- Include the new Product Data Table -->
+  <script src="products.js"></script>
+
   <style>
+    /* ... [YOUR ENTIRE CSS REMAINS EXACTLY THE SAME] ... */
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
@@ -939,10 +948,10 @@
       </div>
 
       <nav class="navbar container">
-        <a href="index.html" class="logo">CKNS <span>realty & deco</span></a>
+        <a href="/" class="logo">CKNS <span>realty & deco</span></a>
         <div class="nav-links">
           <a href="#">Properties</a>
-          <a href="index.html" class="active">Catalogue</a>
+          <a href="/" class="active">Catalogue</a>
           <a href="#">Deco planning</a>
           <a href="#">Contact</a>
           <button class="cart-trigger" id="cartToggle">
@@ -965,415 +974,36 @@
         <h2><i class="fas fa-rug"></i> Rugs & flooring</h2>
         <p class="section-desc">Hand-picked rugs from Momeni, KAS, Nourison, Chandra, and Four Hands. Select your colour below.</p>
 
-        <!-- Review teaser — no hardcoded count -->
         <a href="feedback.html" class="review-teaser" id="reviewTeaserLink">
-          <span class="stars">★★★★★</span>
-          Read verified reviews
-          <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i>
+          <span class="stars">★★★★★</span> Read verified reviews <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i>
         </a>
 
-        <div class="product-grid" id="rugsGrid" style="margin-top: 36px;">
-          <!-- RUG 1 -->
-          <div class="product-card" data-id="rug1" data-brand="Momeni" data-name="Orchard Floral Hand-Woven Jute and Wool Runner Rug" data-price="427.14" data-img="https://images.unsplash.com/photo-1600166898405-da9535204843?w=400&q=80" data-colors='["#d4c5b0","#b8a88a","#8b7b6b","#5e5548"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600166898405-da9535204843?w=400&q=80');">
-              <span class="product-badge">New</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Momeni</div>
-              <div class="product-name">Orchard Floral Hand-Woven Jute & Wool Runner</div>
-              <div class="product-price">$427.14</div>
-              <div class="color-swatches" data-product="rug1"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <!-- RUG 2 -->
-          <div class="product-card" data-id="rug2" data-brand="KAS" data-name="Syriana Hand-Tufted Wool Floral Runner Area Rug" data-price="319" data-img="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=400&q=80" data-colors='["#e8d8c8","#c4b5a5","#9b8b7a","#6b5d50"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=400&q=80');">
-              <span class="product-badge">New</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">KAS</div>
-              <div class="product-name">Syriana Hand-Tufted Wool Floral Runner Area Rug</div>
-              <div class="product-price">$319.00</div>
-              <div class="color-swatches" data-product="rug2"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <!-- RUG 3 -->
-          <div class="product-card" data-id="rug3" data-brand="Nourison" data-name="Sultana Floral Area Rug with Vintage Style" data-price="653.00" data-compare="932.86" data-off="30% OFF" data-img="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&q=80" data-colors='["#c9b8a8","#a89480","#7d6b5a","#4d4038"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&q=80');">
-              <span class="product-badge sale">30% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Nourison</div>
-              <div class="product-name">Sultana Floral Area Rug with Vintage Style</div>
-              <div class="product-price">$653.00 <span class="compare">$932.86</span> <span class="off">30% OFF</span></div>
-              <div class="color-swatches" data-product="rug3"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <!-- RUG 4 -->
-          <div class="product-card" data-id="rug4" data-brand="Chandra" data-name="Amazon AMA-5603 Hand-Woven Wool Blend Area Rug with Tiger Print" data-price="744.00" data-compare="1062.86" data-off="30% OFF" data-img="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=400&q=80" data-colors='["#d9c8b0","#b89f80","#8a6f50","#5a4a3a"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=400&q=80');">
-              <span class="product-badge sale">30% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Chandra</div>
-              <div class="product-name">Amazon AMA-5603 Hand-Woven Wool Blend Rug — Tiger Print</div>
-              <div class="product-price">$744.00 <span class="compare">$1,062.86</span> <span class="off">30% OFF</span></div>
-              <div class="color-swatches" data-product="rug4"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <!-- RUG 5 -->
-          <div class="product-card" data-id="rug5" data-brand="Nourison" data-name="2000 Bordered Runner Area Rug in Beige" data-price="803.00" data-compare="1147.14" data-off="30% OFF" data-img="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80" data-colors='["#e8dcc8","#d4c4b0","#b8a898","#9c8878"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80');">
-              <span class="product-badge sale">30% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Nourison</div>
-              <div class="product-name">2000 Bordered Runner Area Rug in Beige</div>
-              <div class="product-price">$803.00 <span class="compare">$1,147.14</span> <span class="off">30% OFF</span></div>
-              <div class="color-swatches" data-product="rug5"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <!-- RUG 6 -->
-          <div class="product-card" data-id="rug6" data-brand="Chandra" data-name="Zara 7'9&quot; Round Hand-Woven Shag Area Rug in Dark Lavender" data-price="804.00" data-img="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80" data-colors='["#b8a0c0","#9a80a0","#7a6080","#5a4060"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80');">
-              <span class="product-badge">Round</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Chandra</div>
-              <div class="product-name">Zara 7'9" Round Hand-Woven Shag Area Rug — Dark Lavender</div>
-              <div class="product-price">$804.00</div>
-              <div class="color-swatches" data-product="rug6"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <!-- RUG 7 -->
-          <div class="product-card" data-id="rug7" data-brand="Four Hands" data-name="Mateo Leopard Print Hair-on-Hide Area Rug — Brown and Black" data-price="519.20" data-compare="649.00" data-off="20% OFF" data-img="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=400&q=80" data-colors='["#c9a86a","#a88450","#7a6038","#4a3820"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=400&q=80');">
-              <span class="product-badge sale">20% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Four Hands</div>
-              <div class="product-name">Mateo Leopard Print Hair-on-Hide Area Rug — Brown & Black</div>
-              <div class="product-price">$519.20 <span class="compare">$649.00</span> <span class="off">20% OFF</span></div>
-              <div class="color-swatches" data-product="rug7"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <!-- RUG 8 -->
-          <div class="product-card" data-id="rug8" data-brand="Chandra" data-name="Veleno Hand-Tufted Floral Area Rug in Charcoal Grey Beige" data-price="934.00" data-compare="1334.29" data-off="30% OFF" data-img="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&q=80" data-colors='["#4a4a4a","#6b6b6b","#8b8b8b","#a8a8a8"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&q=80');">
-              <span class="product-badge sale">30% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Chandra</div>
-              <div class="product-name">Veleno Hand-Tufted Floral Area Rug — Charcoal Grey Beige</div>
-              <div class="product-price">$934.00 <span class="compare">$1,334.29</span> <span class="off">30% OFF</span></div>
-              <div class="color-swatches" data-product="rug8"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <!-- RUG 9 -->
-          <div class="product-card" data-id="rug9" data-brand="Chandra" data-name="Giovanna 5x7 Braided Area Rug in Multi-Tone Wool Viscose Cotton" data-price="916.00" data-compare="1308.57" data-off="30% OFF" data-img="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=400&q=80" data-colors='["#d4a878","#b88858","#a07048","#806038"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=400&q=80');">
-              <span class="product-badge sale">30% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Chandra</div>
-              <div class="product-name">Giovanna 5x7 Braided Area Rug — Multi-Tone Wool Viscose Cotton</div>
-              <div class="product-price">$916.00 <span class="compare">$1,308.57</span> <span class="off">30% OFF</span></div>
-              <div class="color-swatches" data-product="rug9"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <!-- RUG 10 -->
-          <div class="product-card" data-id="rug10" data-brand="Four Hands" data-name="Mateo Zebra Printed Hair-on-Hide Area Rug — Natural Black and White" data-price="519.20" data-compare="649.00" data-off="20% OFF" data-img="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=400&q=80" data-colors='["#2e2e2e","#4a4a4a","#6b6b6b","#9b9b9b"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=400&q=80');">
-              <span class="product-badge sale">20% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Four Hands</div>
-              <div class="product-name">Mateo Zebra Printed Hair-on-Hide Area Rug — Natural Black & White</div>
-              <div class="product-price">$519.20 <span class="compare">$649.00</span> <span class="off">20% OFF</span></div>
-              <div class="color-swatches" data-product="rug10"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-        </div>
+        <!-- Empty container: JS will populate this -->
+        <div class="product-grid" id="rugsGrid" style="margin-top: 36px;"></div>
       </section>
 
       <!-- FURNISHINGS & DECOR -->
       <section class="catalogue-section reveal" id="furnishings">
         <h2><i class="fas fa-couch"></i> Furnishings & decor</h2>
         <p class="section-desc">Seasonal accents and elegant candle holders to complete your space.</p>
-
-        <div class="product-grid" id="furnishingsGrid">
-          <div class="product-card" data-id="f1" data-brand="Majestic" data-name="Illuminated Ensemble: 4 garlands + 6 Lighted Ornaments + Remote + 10 ball ornaments" data-price="399.99" data-compare="499.99" data-off="20% OFF" data-img="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=400&q=80" data-colors='["#d4a830","#c89828","#a87818","#885810"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=400&q=80');">
-              <span class="product-badge sale">20% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Majestic</div>
-              <div class="product-name">Illuminated Ensemble: 4 Garlands + 6 Lighted Ornaments + Remote + 10 Ball Ornaments</div>
-              <div class="product-price">$399.99 <span class="compare">$499.99</span> <span class="off">20% OFF</span></div>
-              <div class="color-swatches" data-product="f1"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Ships in 5–7 business days · Final Sale</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <div class="product-card" data-id="f2" data-brand="Norfolk" data-name="Norfolk Pine Spray & Brown Line Vase Bundle" data-price="175.99" data-compare="189.93" data-off="7% OFF" data-img="https://images.unsplash.com/photo-1602928321679-560bb453f190?w=400&q=80" data-colors='["#5a7a5a","#3a5a3a","#2a4a2a","#1a3a1a"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1602928321679-560bb453f190?w=400&q=80');">
-              <span class="product-badge sale">7% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Norfolk</div>
-              <div class="product-name">Norfolk Pine Spray & Brown Line Vase Bundle</div>
-              <div class="product-price">$175.99 <span class="compare">$189.93</span> <span class="off">7% OFF</span></div>
-              <div class="color-swatches" data-product="f2"></div>
-              <div class="product-shipping"><i class="fas fa-undo"></i> 14-day return for refund or store credit</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <div class="product-card" data-id="f3" data-brand="Cranberry" data-name="Cranberry Heirloom Ensemble" data-price="399.99" data-compare="499.99" data-off="20% OFF" data-img="https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=400&q=80" data-colors='["#8b2020","#6b1818","#4b1010","#3b0808"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=400&q=80');">
-              <span class="product-badge sale">20% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Cranberry</div>
-              <div class="product-name">Cranberry Heirloom Ensemble</div>
-              <div class="product-price">$399.99 <span class="compare">$499.99</span> <span class="off">20% OFF</span></div>
-              <div class="color-swatches" data-product="f3"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Ships in 5–7 business days · Final Sale</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <div class="product-card" data-id="f4" data-brand="Glass" data-name="Square Glass Hurricanes with Antique Brass Base, Set of 2" data-price="189.99" data-img="https://images.unsplash.com/photo-1603006905003-be475563bc59?w=400&q=80" data-colors='["#c8a878","#a88858","#886838","#685018"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1603006905003-be475563bc59?w=400&q=80');">
-              <span class="product-badge">Set of 2</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Glass</div>
-              <div class="product-name">Square Glass Hurricanes with Antique Brass Base, Set of 2</div>
-              <div class="product-price">$189.99</div>
-              <div class="color-swatches" data-product="f4"></div>
-              <div class="product-shipping"><i class="fas fa-undo"></i> 14-day return for refund or store credit</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <div class="product-card" data-id="f5" data-brand="Candle" data-name="Rechargeable Flameless Votive Candle Set of 4" data-price="99.99" data-img="https://images.unsplash.com/photo-1603006905003-be475563bc59?w=400&q=80" data-colors='["#f0e8d8","#e0d8c8","#d0c8b8","#c0b8a8"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1603006905003-be475563bc59?w=400&q=80');">
-              <span class="product-badge">Set of 4</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Candle</div>
-              <div class="product-name">Rechargeable Flameless Votive Candle Set of 4</div>
-              <div class="product-price">$99.99</div>
-              <div class="color-swatches" data-product="f5"></div>
-              <div class="product-shipping"><i class="fas fa-undo"></i> 14-day return for refund or store credit</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <div class="product-card" data-id="f6" data-brand="Hurricane" data-name="Hurricane Candle Holders: 3 sizes — Sold Individually" data-price="129.99" data-img="https://images.unsplash.com/photo-1603006905003-be475563bc59?w=400&q=80" data-colors='["#b8a888","#a89878","#988868","#887858"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1603006905003-be475563bc59?w=400&q=80');">
-              <span class="product-badge">3 sizes</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Hurricane</div>
-              <div class="product-name">Hurricane Candle Holders: 3 Sizes — Sold Individually</div>
-              <div class="product-price">$129.99</div>
-              <div class="color-swatches" data-product="f6"></div>
-              <div class="product-shipping"><i class="fas fa-clock"></i> Longer shipping time: 5–7 days</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-        </div>
+        
+        <!-- Empty container: JS will populate this -->
+        <div class="product-grid" id="furnishingsGrid"></div>
       </section>
 
       <!-- HOME CAPES -->
       <section class="catalogue-section reveal" id="homecapes">
         <h2><i class="fas fa-gem"></i> Home capes · Four Hands</h2>
         <p class="section-desc">Premium Four Hands pieces. Complimentary white glove delivery on orders over $2,000.</p>
-
-        <div class="product-grid" id="homecapesGrid">
-          <div class="product-card" data-id="h1" data-brand="Four Hands" data-name="Matthes Reclaimed Pine Console Table — Aged Black Pine" data-price="719.20" data-compare="899.00" data-off="20% OFF" data-img="https://images.unsplash.com/photo-1532372320572-cda25653a694?w=400&q=80" data-colors='["#2e2e2e","#4a4a4a","#6b6b6b","#8b8b8b"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1532372320572-cda25653a694?w=400&q=80');">
-              <span class="product-badge sale">20% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Four Hands</div>
-              <div class="product-name">Matthes Reclaimed Pine Console Table — Aged Black Pine</div>
-              <div class="product-price">$719.20 <span class="compare">$899.00</span> <span class="off">20% OFF</span></div>
-              <div class="color-swatches" data-product="h1"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100 · White glove over $2,000</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <div class="product-card" data-id="h2" data-brand="Four Hands" data-name="Julius Swivel Chair — Taupe Shearling" data-price="2959.20" data-compare="3699.00" data-off="20% OFF" data-img="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&q=80" data-colors='["#c8b8a8","#b8a898","#a89888","#988878"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&q=80');">
-              <span class="product-badge sale">20% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Four Hands</div>
-              <div class="product-name">Julius Swivel Chair — Taupe Shearling</div>
-              <div class="product-price">$2,959.20 <span class="compare">$3,699.00</span> <span class="off">20% OFF</span></div>
-              <div class="color-swatches" data-product="h2"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100 · White glove over $2,000</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <div class="product-card" data-id="h3" data-brand="Four Hands" data-name="Bingham Coffee Table — Distressed Iron" data-price="1919.20" data-compare="2399.00" data-off="20% OFF" data-img="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=400&q=80" data-colors='["#3a3a3a","#4a4a4a","#5a5a5a","#6a6a6a"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=400&q=80');">
-              <span class="product-badge sale">20% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Four Hands</div>
-              <div class="product-name">Bingham Coffee Table — Distressed Iron</div>
-              <div class="product-price">$1,919.20 <span class="compare">$2,399.00</span> <span class="off">20% OFF</span></div>
-              <div class="color-swatches" data-product="h3"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100 · White glove over $2,000</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <div class="product-card" data-id="h4" data-brand="Four Hands" data-name="Tolle Cabinet — Drifted Matte Black w/ Drifted Oak" data-price="3439.20" data-compare="4299.00" data-off="20% OFF" data-img="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=400&q=80" data-colors='["#2a2a2a","#3a3a3a","#4a4a4a","#5a5a5a"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=400&q=80');">
-              <span class="product-badge sale">20% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Four Hands</div>
-              <div class="product-name">Tolle Cabinet — Drifted Matte Black w/ Drifted Oak</div>
-              <div class="product-price">$3,439.20 <span class="compare">$4,299.00</span> <span class="off">20% OFF</span></div>
-              <div class="color-swatches" data-product="h4"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100 · White glove over $2,000</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <!-- ============================================ -->
-          <!-- UPDATED: Abaso Rectangular Coffee Table (h5) -->
-          <!-- Old price: $2,079.20 → New price: $2,109.51    -->
-          <!-- Compare price recalculated to keep 20% OFF      -->
-          <!-- ============================================ -->
-          <div class="product-card" data-id="h5" data-brand="Four Hands" data-name="Abaso Rectangular Coffee Table — Rustic Wormwood Oak" data-price="2109.51" data-compare="2636.89" data-off="20% OFF" data-img="https://images.unsplash.com/photo-1532372320572-cda25653a694?w=400&q=80" data-colors='["#8b6b4a","#7a5a3a","#6a4a2a","#5a3a1a"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1532372320572-cda25653a694?w=400&q=80');">
-              <span class="product-badge sale">20% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Four Hands</div>
-              <div class="product-name">Abaso Rectangular Coffee Table — Rustic Wormwood Oak</div>
-              <div class="product-price">$2,109.51 <span class="compare">$2,636.89</span> <span class="off">20% OFF</span></div>
-              <div class="color-swatches" data-product="h5"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100 · White glove over $2,000</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <div class="product-card" data-id="h6" data-brand="Four Hands" data-name="Augustine Swivel Chair — Palermo Drift" data-price="2159.20" data-compare="2699.00" data-off="20% OFF" data-img="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&q=80" data-colors='["#d4c4b0","#c4b4a0","#b4a490","#a49480"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&q=80');">
-              <span class="product-badge sale">20% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Four Hands</div>
-              <div class="product-name">Augustine Swivel Chair — Palermo Drift</div>
-              <div class="product-price">$2,159.20 <span class="compare">$2,699.00</span> <span class="off">20% OFF</span></div>
-              <div class="color-swatches" data-product="h6"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100 · White glove over $2,000</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <div class="product-card" data-id="h7" data-brand="Four Hands" data-name="Redondo Media Console" data-price="3679.20" data-compare="4599.00" data-off="20% OFF" data-img="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=400&q=80" data-colors='["#4a3a2a","#3a2a1a","#2a1a0a","#1a0a00"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=400&q=80');">
-              <span class="product-badge sale">20% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Four Hands</div>
-              <div class="product-name">Redondo Media Console</div>
-              <div class="product-price">$3,679.20 <span class="compare">$4,599.00</span> <span class="off">20% OFF</span></div>
-              <div class="color-swatches" data-product="h7"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100 · White glove over $2,000</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <div class="product-card" data-id="h8" data-brand="Four Hands" data-name="Leo 6 Drawer Dresser" data-price="2399.20" data-compare="2999.00" data-off="20% OFF" data-img="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=400&q=80" data-colors='["#6b5a4a","#5b4a3a","#4b3a2a","#3b2a1a"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=400&q=80');">
-              <span class="product-badge sale">20% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Four Hands</div>
-              <div class="product-name">Leo 6 Drawer Dresser</div>
-              <div class="product-price">$2,399.20 <span class="compare">$2,999.00</span> <span class="off">20% OFF</span></div>
-              <div class="color-swatches" data-product="h8"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100 · White glove over $2,000</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <div class="product-card" data-id="h9" data-brand="Four Hands" data-name="Rothler Dining Chair" data-price="559.20" data-compare="699.00" data-off="20% OFF" data-img="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&q=80" data-colors='["#c8b8a0","#b8a890","#a89880","#988870"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&q=80');">
-              <span class="product-badge sale">20% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Four Hands</div>
-              <div class="product-name">Rothler Dining Chair</div>
-              <div class="product-price">$559.20 <span class="compare">$699.00</span> <span class="off">20% OFF</span></div>
-              <div class="color-swatches" data-product="h9"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100 · White glove over $2,000</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-
-          <div class="product-card" data-id="h10" data-brand="Four Hands" data-name="Aurora Swivel Chair — Knoll Natural" data-price="799.20" data-compare="999.00" data-off="20% OFF" data-img="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&q=80" data-colors='["#e0d8c8","#d0c8b8","#c0b8a8","#b0a898"]'>
-            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&q=80');">
-              <span class="product-badge sale">20% OFF</span>
-            </div>
-            <div class="product-info">
-              <div class="product-brand">Four Hands</div>
-              <div class="product-name">Aurora Swivel Chair — Knoll Natural</div>
-              <div class="product-price">$799.20 <span class="compare">$999.00</span> <span class="off">20% OFF</span></div>
-              <div class="color-swatches" data-product="h10"></div>
-              <div class="product-shipping"><i class="fas fa-truck"></i> Free shipping over $100 · White glove over $2,000</div>
-              <button class="btn-add" onclick="addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
-            </div>
-          </div>
-        </div>
+        
+        <!-- Empty container: JS will populate this -->
+        <div class="product-grid" id="homecapesGrid"></div>
       </section>
 
       <!-- FOOTER -->
       <footer class="footer">
         <div class="brand">
-          <a href="index.html" class="logo" style="font-size: 2rem;">CKNS</a>
+          <a href="/" class="logo" style="font-size: 2rem;">CKNS</a>
           <p>Real estate & deco planning studio. Thoughtful spaces, curated for everyday living.</p>
           <div style="display: flex; gap: 18px; margin-top: 18px; color: var(--accent);">
             <i class="fab fa-instagram"></i>
@@ -1385,7 +1015,7 @@
           <h4>Explore</h4>
           <ul>
             <li><a href="#">Properties</a></li>
-            <li><a href="index.html" style="color:var(--accent);">Catalogue</a></li>
+            <li><a href="/" style="color:var(--accent);">Catalogue</a></li>
             <li><a href="#">Deco planning</a></li>
             <li><a href="#">Contact</a></li>
           </ul>
@@ -1415,7 +1045,7 @@
           <a href="privacy.html">Privacy</a> ·
           <a href="terms.html">Terms</a> ·
           <a href="feedback.html">Feedback</a> ·
-          <a href="index.html">Home</a>
+          <a href="/">Home</a>
         </div>
       </footer>
     </div>
@@ -1465,7 +1095,7 @@
   <!-- Toast -->
   <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Added to cart</span></div>
 
-  <!-- Floating CTA — no count -->
+  <!-- Floating CTA -->
   <a href="feedback.html" class="float-cta">
     <span class="icon"><i class="fas fa-star"></i></span>
     <span>Read verified reviews</span>
@@ -1655,49 +1285,105 @@
     })();
 
     /* ============================================================
+       DYNAMIC PRODUCT RENDERING (Replaces hardcoded HTML)
+       ============================================================ */
+    function renderGrid(categoryKeyword, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      
+      // Make sure CKNS_PRODUCTS is loaded from products.js
+      if (typeof CKNS_PRODUCTS === 'undefined') {
+        console.error('Product data table not loaded.');
+        return;
+      }
+
+      const filtered = CKNS_PRODUCTS.filter(p => p.category.includes(categoryKeyword));
+      
+      container.innerHTML = filtered.map(product => {
+        // Build color swatches
+        const swatchesHtml = product.colors.map((c, i) => 
+          `<div class="swatch ${i===0?'active':''}" style="background-color:${c}" data-color="${c}"></div>`
+        ).join('');
+
+        // Build price
+        let priceHtml = `$${product.price.toFixed(2)}`;
+        if (product.comparePrice) priceHtml += `<span class="compare">$${product.comparePrice.toFixed(2)}</span>`;
+        if (product.off) priceHtml += `<span class="off">${product.off}</span>`;
+
+        // Build badge
+        let badgeHtml = '';
+        if (product.badge) {
+          const isSale = product.badge.includes('OFF') || product.badge.includes('%');
+          badgeHtml = `<span class="product-badge ${isSale ? 'sale' : ''}">${product.badge}</span>`;
+        }
+
+        // Note: We wrap the content in an <a> tag, but the Add to Cart button intercepts the click 
+        // using event.preventDefault() so it doesn't navigate away.
+        return `
+          <div class="product-card" data-id="${product.id}" data-brand="${product.brand}" data-name="${product.name}" data-price="${product.price}" data-img="${product.img}" data-colors='${JSON.stringify(product.colors)}'>
+            <a href="product.html?id=${product.id}" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; height:100%;">
+              <div class="product-img" style="background-image: url('${product.img}');">
+                ${badgeHtml}
+              </div>
+              <div class="product-info">
+                <div class="product-brand">${product.brand}</div>
+                <div class="product-name">${product.name}</div>
+                <div class="product-price">${priceHtml}</div>
+                <div class="color-swatches" data-product="${product.id}">${swatchesHtml}</div>
+                <div class="product-shipping"><i class="fas fa-truck"></i> ${product.shipping}</div>
+                <button class="btn-add" onclick="event.preventDefault(); addToCart(this)"><i class="fas fa-plus"></i> <span>Add to cart</span></button>
+              </div>
+            </a>
+          </div>
+        `;
+      }).join('');
+      
+      // Re-attach swatch click listeners for dynamically added items
+      container.querySelectorAll('.color-swatches').forEach(swatchContainer => {
+        swatchContainer.querySelectorAll('.swatch').forEach(swatch => {
+          swatch.addEventListener('click', (e) => {
+            e.preventDefault(); // Stop link navigation
+            e.stopPropagation(); // Stop card click
+            swatchContainer.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+            swatch.classList.add('active');
+          });
+        });
+      });
+
+      // Re-attach 3D tilt effect
+      container.querySelectorAll('.product-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const cx = rect.width / 2;
+          const cy = rect.height / 2;
+          const dx = (x - cx) / cx;
+          const dy = (y - cy) / cy;
+          const tiltX = dy * 6;
+          const tiltY = -dx * 6;
+          card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-6px)`;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+        });
+      });
+    }
+
+    // Call render functions on load
+    renderGrid("Rugs & flooring", "rugsGrid");
+    renderGrid("Furnishings & decor", "furnishingsGrid");
+    renderGrid("Home capes", "homecapesGrid");
+
+
+    /* ============================================================
        EXISTING SITE LOGIC
        ============================================================ */
     let cart = [];
     let cartCount = 0;
     let cartTotal = 0;
-
-    document.querySelectorAll('.product-card').forEach(card => {
-      const swatchContainer = card.querySelector('.color-swatches');
-      if (!swatchContainer) return;
-      const colors = JSON.parse(card.dataset.colors || '[]');
-      if (colors.length === 0) return;
-      colors.forEach((color, idx) => {
-        const swatch = document.createElement('div');
-        swatch.className = 'swatch' + (idx === 0 ? ' active' : '');
-        swatch.style.backgroundColor = color;
-        swatch.dataset.color = color;
-        swatch.addEventListener('click', () => {
-          swatchContainer.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
-          swatch.classList.add('active');
-        });
-        swatchContainer.appendChild(swatch);
-      });
-    });
-
-    document.querySelectorAll('.product-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const cx = rect.width / 2;
-        const cy = rect.height / 2;
-        const dx = (x - cx) / cx;
-        const dy = (y - cy) / cy;
-        const tiltX = dy * 6;
-        const tiltY = -dx * 6;
-        card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-6px)`;
-        card.style.setProperty('--mx', x + 'px');
-        card.style.setProperty('--my', y + 'px');
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
-      });
-    });
 
     function addToCart(btn) {
       const card = btn.closest('.product-card');
