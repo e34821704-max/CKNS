@@ -12,9 +12,9 @@ const CKNS_PRODUCTS = [
     badge: "New",
     colors: [
       { hex: "#d4c5b0", name: "Natural", img: "https://images.unsplash.com/photo-1600166898405-da9535204843?w=800&q=80" },
-      { hex: "#b8a88a", name: "Sand", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" },
-      { hex: "#8b7b6b", name: "Taupe", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" },
-      { hex: "#5e5548", name: "Walnut", img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80" }
+      { hex: "#8b7b6b", name: "Taupe", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" },
+      { hex: "#4d4038", name: "Espresso", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" },
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80" }
     ],
     category: "Rugs & flooring",
     description: "Hand-woven with a blend of jute and wool, this runner brings natural texture and a subtle floral pattern to your hallway or kitchen. Durable and soft underfoot.",
@@ -32,9 +32,9 @@ const CKNS_PRODUCTS = [
     badge: "New",
     colors: [
       { hex: "#e8d8c8", name: "Cream", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" },
-      { hex: "#c4b5a5", name: "Oat", img: "https://images.unsplash.com/photo-1600166898405-da9535204843?w=800&q=80" },
-      { hex: "#9b8b7a", name: "Stone", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" },
-      { hex: "#6b5d50", name: "Mocha", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" }
+      { hex: "#4a4a4a", name: "Charcoal", img: "https://images.unsplash.com/photo-1600166898405-da9535204843?w=800&q=80" },
+      { hex: "#5a7a5a", name: "Sage Green", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" },
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" }
     ],
     category: "Rugs & flooring",
     description: "A beautifully hand-tufted wool runner featuring a classic floral motif. The Syriana adds a touch of traditional elegance to any transitional space.",
@@ -52,9 +52,9 @@ const CKNS_PRODUCTS = [
     badge: "30% OFF",
     colors: [
       { hex: "#c9b8a8", name: "Beige", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" },
-      { hex: "#a89480", name: "Camel", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" },
-      { hex: "#7d6b5a", name: "Cocoa", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" },
-      { hex: "#4d4038", name: "Espresso", img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80" }
+      { hex: "#4a3a2a", name: "Brown", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Forest Green", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" },
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80" }
     ],
     category: "Rugs & flooring",
     description: "Inspired by antique Persian textiles, the Sultana features a distressed vintage look. The perfect anchor for a living room or dining area.",
@@ -72,9 +72,9 @@ const CKNS_PRODUCTS = [
     badge: "30% OFF",
     colors: [
       { hex: "#d9c8b0", name: "Wheat", img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80" },
-      { hex: "#b89f80", name: "Honey", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" },
-      { hex: "#8a6f50", name: "Chestnut", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" },
-      { hex: "#5a4a3a", name: "Dark Oak", img: "https://images.unsplash.com/photo-1600166898405-da9535204843?w=800&q=80" }
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" },
+      { hex: "#3a2a1a", name: "Dark Brown", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" },
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1600166898405-da9535204843?w=800&q=80" }
     ],
     category: "Rugs & flooring",
     description: "Make a bold statement with this hand-woven wool blend rug featuring a striking tiger print. A conversation starter for any eclectic or modern home.",
@@ -92,9 +92,9 @@ const CKNS_PRODUCTS = [
     badge: "30% OFF",
     colors: [
       { hex: "#e8dcc8", name: "Ivory", img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" },
-      { hex: "#d4c4b0", name: "Linen", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" },
-      { hex: "#b8a898", name: "Flax", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" },
-      { hex: "#9c8878", name: "Dune", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" }
+      { hex: "#a8a8a8", name: "Pewter Grey", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" },
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" }
     ],
     category: "Rugs & flooring",
     description: "A classic bordered runner in a versatile beige tone. Ideal for high-traffic areas, offering both durability and timeless style.",
@@ -112,9 +112,9 @@ const CKNS_PRODUCTS = [
     badge: "Round",
     colors: [
       { hex: "#b8a0c0", name: "Lavender", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" },
-      { hex: "#9a80a0", name: "Mauve", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" },
-      { hex: "#7a6080", name: "Plum", img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80" },
-      { hex: "#5a4060", name: "Deep Purple", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" }
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" },
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" }
     ],
     category: "Rugs & flooring",
     description: "Add a pop of soft color and plush comfort with this round shag rug in dark lavender. Perfect for a cozy reading nook or bedroom.",
@@ -132,9 +132,9 @@ const CKNS_PRODUCTS = [
     badge: "20% OFF",
     colors: [
       { hex: "#c9a86a", name: "Gold", img: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80" },
-      { hex: "#a88450", name: "Amber", img: "https://images.unsplash.com/photo-1600166898405-da9535204843?w=800&q=80" },
-      { hex: "#7a6038", name: "Bronze", img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80" },
-      { hex: "#4a3820", name: "Copper", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" }
+      { hex: "#4a3a2a", name: "Brown", img: "https://images.unsplash.com/photo-1600166898405-da9535204843?w=800&q=80" },
+      { hex: "#3a2a1a", name: "Dark Brown", img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80" },
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" }
     ],
     category: "Rugs & flooring",
     description: "Exotic and luxurious, this hair-on-hide rug brings a wild touch to your decor. Each piece is unique, featuring natural leopard print variations.",
@@ -152,9 +152,9 @@ const CKNS_PRODUCTS = [
     badge: "30% OFF",
     colors: [
       { hex: "#4a4a4a", name: "Charcoal", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" },
-      { hex: "#6b6b6b", name: "Slate", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" },
-      { hex: "#8b8b8b", name: "Ash", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" },
-      { hex: "#a8a8a8", name: "Pewter", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" }
+      { hex: "#8b8b8b", name: "Ash Grey", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" },
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" }
     ],
     category: "Rugs & flooring",
     description: "A sophisticated hand-tufted rug featuring a subtle floral pattern in charcoal and beige. Adds depth and texture to neutral rooms.",
@@ -172,9 +172,9 @@ const CKNS_PRODUCTS = [
     badge: "30% OFF",
     colors: [
       { hex: "#d4a878", name: "Wheat", img: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800&q=80" },
-      { hex: "#b88858", name: "Honey", img: "https://images.unsplash.com/photo-1600166898405-da9535204843?w=800&q=80" },
-      { hex: "#a07048", name: "Chestnut", img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80" },
-      { hex: "#806038", name: "Dark Oak", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" }
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1600166898405-da9535204843?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80" },
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" }
     ],
     category: "Rugs & flooring",
     description: "Hand-braided from a mix of wool, viscose, and cotton, this multi-tone rug brings warmth and bohemian charm to any room.",
@@ -192,9 +192,9 @@ const CKNS_PRODUCTS = [
     badge: "20% OFF",
     colors: [
       { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80" },
-      { hex: "#4a4a4a", name: "Charcoal", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" },
-      { hex: "#6b6b6b", name: "Slate", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" },
-      { hex: "#9b9b9b", name: "Ash", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" }
+      { hex: "#8b8b8b", name: "Grey", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" },
+      { hex: "#4a3a2a", name: "Brown", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" }
     ],
     category: "Rugs & flooring",
     description: "A striking zebra print hair-on-hide rug. The natural black and white contrast makes it a perfect focal point for modern interiors.",
@@ -213,9 +213,9 @@ const CKNS_PRODUCTS = [
     badge: "20% OFF",
     colors: [
       { hex: "#d4a830", name: "Gold", img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&q=80" },
-      { hex: "#c89828", name: "Amber", img: "https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80" },
-      { hex: "#a87818", name: "Bronze", img: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=800&q=80" },
-      { hex: "#885810", name: "Copper", img: "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80" }
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=800&q=80" },
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80" }
     ],
     category: "Furnishings & decor",
     description: "Complete your holiday decor with this comprehensive illuminated ensemble. Includes garlands, ornaments, and a remote for easy control.",
@@ -234,8 +234,8 @@ const CKNS_PRODUCTS = [
     colors: [
       { hex: "#5a7a5a", name: "Pine", img: "https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80" },
       { hex: "#3a5a3a", name: "Forest", img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&q=80" },
-      { hex: "#2a4a2a", name: "Evergreen", img: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=800&q=80" },
-      { hex: "#1a3a1a", name: "Deep Green", img: "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80" }
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=800&q=80" },
+      { hex: "#4a3a2a", name: "Brown", img: "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80" }
     ],
     category: "Furnishings & decor",
     description: "A beautiful bundle featuring Norfolk pine sprays paired with a brown line vase. Brings a touch of nature indoors.",
@@ -253,9 +253,9 @@ const CKNS_PRODUCTS = [
     badge: "20% OFF",
     colors: [
       { hex: "#8b2020", name: "Cranberry", img: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=800&q=80" },
-      { hex: "#6b1818", name: "Merlot", img: "https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80" },
-      { hex: "#4b1010", name: "Burgundy", img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&q=80" },
-      { hex: "#3b0808", name: "Maroon", img: "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80" }
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80" },
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80" }
     ],
     category: "Furnishings & decor",
     description: "A rich, festive ensemble featuring deep cranberry tones. Perfect for creating a warm, traditional holiday atmosphere.",
@@ -273,9 +273,9 @@ const CKNS_PRODUCTS = [
     badge: "Set of 2",
     colors: [
       { hex: "#c8a878", name: "Brass", img: "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80" },
-      { hex: "#a88858", name: "Antique Gold", img: "https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80" },
-      { hex: "#886838", name: "Bronze", img: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=800&q=80" },
-      { hex: "#685018", name: "Copper", img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&q=80" }
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80" },
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&q=80" }
     ],
     category: "Furnishings & decor",
     description: "Elegant square glass hurricanes with antique brass bases. Ideal for pillar candles, adding a warm glow to your table or mantle.",
@@ -292,10 +292,10 @@ const CKNS_PRODUCTS = [
     img: "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80",
     badge: "Set of 4",
     colors: [
-      { hex: "#f0e8d8", name: "White", img: "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80" },
-      { hex: "#e0d8c8", name: "Alabaster", img: "https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80" },
-      { hex: "#d0c8b8", name: "Bone", img: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=800&q=80" },
-      { hex: "#c0b8a8", name: "Parchment", img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&q=80" }
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80" },
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=800&q=80" },
+      { hex: "#4a3a2a", name: "Brown", img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&q=80" }
     ],
     category: "Furnishings & decor",
     description: "Enjoy the ambiance of candlelight without the worry. These rechargeable flameless votives are perfect for shelves, mantels, or dining tables.",
@@ -313,9 +313,9 @@ const CKNS_PRODUCTS = [
     badge: "3 sizes",
     colors: [
       { hex: "#b8a888", name: "Natural", img: "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80" },
-      { hex: "#a89878", name: "Sand", img: "https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80" },
-      { hex: "#988868", name: "Taupe", img: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=800&q=80" },
-      { hex: "#887858", name: "Walnut", img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&q=80" }
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80" },
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&q=80" }
     ],
     category: "Furnishings & decor",
     description: "Classic hurricane candle holders available in three sizes. Sold individually, they are perfect for mixing and matching.",
@@ -334,9 +334,9 @@ const CKNS_PRODUCTS = [
     badge: "20% OFF",
     colors: [
       { hex: "#2e2e2e", name: "Black Pine", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
-      { hex: "#4a4a4a", name: "Charcoal", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
-      { hex: "#6b6b6b", name: "Slate", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" },
-      { hex: "#8b8b8b", name: "Ash", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" }
+      { hex: "#6b6b6b", name: "Slate Grey", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" },
+      { hex: "#4a3a2a", name: "Brown", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" }
     ],
     category: "Home capes · Four Hands",
     description: "Crafted from reclaimed pine, this console table features a distressed finish that adds character to any entryway or living room.",
@@ -354,9 +354,9 @@ const CKNS_PRODUCTS = [
     badge: "20% OFF",
     colors: [
       { hex: "#c8b8a8", name: "Taupe", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" },
-      { hex: "#b8a898", name: "Oat", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
-      { hex: "#a89888", name: "Stone", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
-      { hex: "#988878", name: "Mocha", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" }
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" }
     ],
     category: "Home capes · Four Hands",
     description: "Upholstered in luxurious taupe shearling, the Julius swivel chair offers both comfort and style. A perfect accent piece for a modern living room.",
@@ -374,9 +374,9 @@ const CKNS_PRODUCTS = [
     badge: "20% OFF",
     colors: [
       { hex: "#3a3a3a", name: "Iron", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
-      { hex: "#4a4a4a", name: "Charcoal", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
-      { hex: "#5a5a5a", name: "Slate", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" },
-      { hex: "#6a6a6a", name: "Ash", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" }
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" },
+      { hex: "#4a3a2a", name: "Brown", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" }
     ],
     category: "Home capes · Four Hands",
     description: "A robust coffee table with a distressed iron finish. Its industrial aesthetic makes it a standout piece in any loft or living space.",
@@ -394,9 +394,9 @@ const CKNS_PRODUCTS = [
     badge: "20% OFF",
     colors: [
       { hex: "#2a2a2a", name: "Matte Black", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" },
-      { hex: "#3a3a3a", name: "Drifted Oak", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
-      { hex: "#4a4a4a", name: "Charcoal", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
-      { hex: "#5a5a5a", name: "Slate", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" }
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
+      { hex: "#4a3a2a", name: "Oak Brown", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" }
     ],
     category: "Home capes · Four Hands",
     description: "A stunning cabinet featuring a drifted matte black finish with drifted oak accents. Offers ample storage with a sophisticated, moody look.",
@@ -414,9 +414,9 @@ const CKNS_PRODUCTS = [
     badge: "20% OFF",
     colors: [
       { hex: "#8b6b4a", name: "Wormwood", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
-      { hex: "#7a5a3a", name: "Rustic Oak", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
-      { hex: "#6a4a2a", name: "Chestnut", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" },
-      { hex: "#5a3a1a", name: "Dark Oak", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" }
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" }
     ],
     category: "Home capes · Four Hands",
     description: "The Abaso coffee table showcases the natural beauty of rustic wormwood oak. Its clean lines and warm tones make it a versatile centerpiece.",
@@ -434,9 +434,9 @@ const CKNS_PRODUCTS = [
     badge: "20% OFF",
     colors: [
       { hex: "#d4c4b0", name: "Palermo Drift", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" },
-      { hex: "#c4b4a0", name: "Linen", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
-      { hex: "#b4a490", name: "Flax", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
-      { hex: "#a49480", name: "Dune", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" }
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" }
     ],
     category: "Home capes · Four Hands",
     description: "With its Palermo Drift upholstery, the Augustine swivel chair offers a relaxed, contemporary feel. Perfect for open-concept living areas.",
@@ -454,9 +454,9 @@ const CKNS_PRODUCTS = [
     badge: "20% OFF",
     colors: [
       { hex: "#4a3a2a", name: "Brown", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" },
-      { hex: "#3a2a1a", name: "Dark Brown", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
-      { hex: "#2a1a0a", name: "Espresso", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
-      { hex: "#1a0a00", name: "Ebony", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" }
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" }
     ],
     category: "Home capes · Four Hands",
     description: "A substantial media console that combines form and function. Features ample storage for media components and a striking silhouette.",
@@ -474,9 +474,9 @@ const CKNS_PRODUCTS = [
     badge: "20% OFF",
     colors: [
       { hex: "#6b5a4a", name: "Walnut", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" },
-      { hex: "#5b4a3a", name: "Mocha", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
-      { hex: "#4b3a2a", name: "Cocoa", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
-      { hex: "#3b2a1a", name: "Espresso", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" }
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" }
     ],
     category: "Home capes · Four Hands",
     description: "The Leo dresser offers generous storage with six spacious drawers. Its warm wood tones and clean design make it a bedroom staple.",
@@ -494,9 +494,9 @@ const CKNS_PRODUCTS = [
     badge: "20% OFF",
     colors: [
       { hex: "#c8b8a0", name: "Natural", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" },
-      { hex: "#b8a890", name: "Sand", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
-      { hex: "#a89880", name: "Taupe", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
-      { hex: "#988870", name: "Mocha", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" }
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" }
     ],
     category: "Home capes · Four Hands",
     description: "The Rothler dining chair combines a sleek profile with comfortable seating. A versatile addition to any dining room table.",
@@ -514,9 +514,9 @@ const CKNS_PRODUCTS = [
     badge: "20% OFF",
     colors: [
       { hex: "#e0d8c8", name: "Knoll Natural", img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" },
-      { hex: "#d0c8b8", name: "Ivory", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
-      { hex: "#c0b8a8", name: "Linen", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
-      { hex: "#b0a898", name: "Flax", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" }
+      { hex: "#6b6b6b", name: "Grey", img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" },
+      { hex: "#2e2e2e", name: "Black", img: "https://images.unsplash.com/photo-1532372320572-cda25653a694?w=800&q=80" },
+      { hex: "#3a5a3a", name: "Green", img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" }
     ],
     category: "Home capes · Four Hands",
     description: "The Aurora swivel chair in Knoll Natural fabric is a timeless piece. Its neutral tone and comfortable design make it a favorite for any room.",
