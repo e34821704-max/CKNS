@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CKNS · Product Details</title>
   
-  <!-- Custom Browser Icon -->
+  <!-- Custom Browser Icon (Favicon) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e2b2c'/><text x='50' y='55' font-family='Georgia, serif' font-size='45' fill='%239b7b5c' font-weight='bold' text-anchor='middle' dominant-baseline='middle'>C</text></svg>">
   
   <!-- Fonts & Icons -->
@@ -18,7 +18,7 @@
   <script src="products.js"></script>
 
   <style>
-    /* --- PASTE ALL YOUR MAIN CSS FROM INDEX.HTML HERE --- */
+    /* [PASTE THE ENTIRE CSS FROM INDEX.HTML HERE] */
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root { --bg: #faf9f7; --ink: #1e2b2c; --accent: #9b7b5c; --line: #ece8e2; --gold: #d4a830; }
     html { scroll-behavior: smooth; }
@@ -61,10 +61,8 @@
     .pdp-action-row { display: flex; gap: 12px; }
     .btn-add { background: #f2eee9; border: 1px solid #e4ddd6; padding: 18px 24px; border-radius: 40px; font-weight: 500; font-size: 1rem; cursor: pointer; transition: all 0.25s; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--ink); flex: 1; }
     .btn-add:hover { background: var(--ink); color: white; border-color: var(--ink); }
-    
     .btn-buy-now { background: var(--ink); color: white; border: none; padding: 18px 24px; border-radius: 40px; font-weight: 500; font-size: 1rem; cursor: pointer; transition: all 0.25s; display: flex; align-items: center; justify-content: center; gap: 10px; flex: 1; }
     .btn-buy-now:hover { background: #2d3f41; transform: translateY(-2px); box-shadow: 0 10px 20px -8px rgba(30,43,44,0.5); }
-
     .btn-custom { background: transparent; color: var(--accent); border: 1px dashed var(--accent); padding: 16px 24px; border-radius: 40px; font-weight: 500; font-size: 0.95rem; cursor: pointer; transition: all 0.25s; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; }
     .btn-custom:hover { background: #f8f5f1; }
 
@@ -150,6 +148,13 @@
   <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Added to cart</span></div>
 
   <script>
+    // ==========================================
+    // PAYMENT GATEWAY CONFIGURATION
+    // Change this to 'stripe' or 'manual'
+    // ==========================================
+    const ACTIVE_PAYMENT_GATEWAY = 'stripe'; 
+    const YOUR_EMAIL_FOR_INVOICES = "info@cknsworld.store";
+
     // --- 1. RENDER THE PRODUCT PAGE ---
     const urlParams = new URLSearchParams(window.location.search);
     const productId = urlParams.get('id');
@@ -219,7 +224,7 @@
       }
     }
 
-    // --- 3. CART LOGIC (Shared with index.html) ---
+    // --- 3. CART LOGIC ---
     let cart = JSON.parse(localStorage.getItem('ckns_cart')) || [];
     
     function updateCartUI() {
@@ -295,38 +300,61 @@
       const colorName = activeSwatch ? activeSwatch.dataset.name : 'Default';
       const currentImg = activeSwatch ? activeSwatch.dataset.img : product.img;
       
-      // Create a temporary cart with just this item
       const buyNowCart = [{ 
         id: product.id, brand: product.brand, name: product.name, 
         price: product.price, img: currentImg, color, colorName, qty: 1 
       }];
       
-      // Send directly to Stripe
-      processStripeCheckout(buyNowCart);
+      processCheckout(buyNowCart);
     }
 
-    // --- 5. STRIPE CHECKOUT LOGIC ---
-    async function processStripeCheckout(checkoutCart) {
+    // --- 5. CHECKOUT LOGIC (SWITCHER) ---
+    async function processCheckout(checkoutCart) {
       const btn = document.querySelector('.btn-buy-now') || document.getElementById('stripeBtn');
       const originalText = btn.innerHTML;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Redirecting...';
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
       btn.disabled = true;
 
-      try {
-        const WORKER_URL = 'https://ckns-checkout.swizziemorgan.workers.dev'; // Your Worker URL
-        const response = await fetch(WORKER_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ cartItems: checkoutCart })
-        });
-        const data = await response.json();
-        if (data.url) {
-          window.location.href = data.url;
-        } else { throw new Error(data.error); }
-      } catch (error) {
-        showToast('Payment setup failed. Please try again.');
-        btn.innerHTML = originalText;
-        btn.disabled = false;
+      if (ACTIVE_PAYMENT_GATEWAY === 'stripe') {
+        try {
+          const WORKER_URL = 'https://ckns-checkout.swizziemorgan.workers.dev'; // Your Worker URL
+          const response = await fetch(WORKER_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ cartItems: checkoutCart })
+          });
+          const data = await response.json();
+          if (data.url) {
+            window.location.href = data.url;
+          } else { throw new Error(data.error); }
+        } catch (error) {
+          showToast('Payment setup failed. Please try again.');
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }
+      } 
+      
+      else {
+        try {
+          let orderDetails = checkoutCart.map(item => `${item.qty}x ${item.brand} ${item.name} (Color: ${item.colorName}) - $${item.price.toFixed(2)}`).join('\n');
+          const total = checkoutCart.reduce((sum, item) => sum + item.price * item.qty, 0).toFixed(2);
+          
+          await fetch(`https://formsubmit.co/ajax/${YOUR_EMAIL_FOR_INVOICES}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+                _subject: `New Invoice Request (${ACTIVE_PAYMENT_GATEWAY})`,
+                Total: `$${total}`,
+                Order_Details: orderDetails
+            })
+          });
+
+          window.location.href = '/success.html?method=invoice';
+        } catch (error) {
+          showToast('Failed to send order. Please try again.');
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }
       }
     }
 
@@ -341,7 +369,7 @@
 
     document.getElementById('stripeBtn').addEventListener('click', () => {
       if (cart.length === 0) { showToast('Your cart is empty'); return; }
-      processStripeCheckout(cart);
+      processCheckout(cart);
     });
 
     let toastTimer;
