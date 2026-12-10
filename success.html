@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You · CKNS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #faf9f7; color: #1e2b2c; text-align: center; padding: 100px 20px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 20px; }
+    p { color: #6b6b6b; font-size: 1.1rem; max-width: 600px; margin: 0 auto 30px; line-height: 1.6; }
+    .btn { display: inline-block; padding: 15px 30px; background: #1e2b2c; color: white; text-decoration: none; border-radius: 40px; font-weight: 500; transition: all 0.3s; }
+    .btn:hover { background: #2d3f41; transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <h1 id="pageTitle">Thank you!</h1>
+  <p id="pageMessage">Your order has been received.</p>
+  <a href="/" class="btn">Return to Catalogue</a>
+
+  <script>
+    // Check URL parameters to customize the message
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('method') === 'invoice') {
+      document.getElementById('pageTitle').textContent = 'Order Received!';
+      document.getElementById('pageMessage').textContent = 'Thank you for your request. We have received your order details and will email you an official invoice with a secure payment link shortly.';
+    } else {
+      document.getElementById('pageTitle').textContent = 'Payment Successful!';
+      document.getElementById('pageMessage').textContent = 'Thank you for your purchase. Your payment has been processed and your order is confirmed.';
+    }
+  </script>
+</body>
+</html>
