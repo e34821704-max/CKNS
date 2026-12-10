@@ -455,7 +455,7 @@
       font-family: 'Inter', sans-serif;
     }
 
-    /* ============ COLOR SWATCHES (FIXED) ============ */
+    /* ============ COLOR SWATCHES ============ */
     .color-swatches { 
       display: flex; 
       gap: 8px; 
@@ -471,7 +471,7 @@
       transition: border 0.2s, transform 0.15s, box-shadow 0.2s;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15), inset 0 -2px 3px rgba(0,0,0,0.2);
       display: inline-block;
-      background-color: #ccc; /* Fallback if color fails */
+      background-color: #ccc;
     }
     .swatch:hover { transform: scale(1.12); }
     .swatch.active {
@@ -1140,10 +1140,6 @@
           <strong>For your security,</strong> payments flagged by our fraud protection are manually reviewed before your order ships. We'll email you if we need anything further — usually within 24 hours.
         </span>
       </div>
-
-      <p class="stripe-note">
-        Stripe payment link placeholder — replace with your <a href="#" target="_blank">Stripe Checkout link</a>
-      </p>
     </div>
   </aside>
 
@@ -1161,7 +1157,7 @@
 
   <script>
     /* ============================================================
-       3D BACKGROUND — floating architectural forms
+       3D BACKGROUND
        ============================================================ */
     (function init3D() {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1354,17 +1350,14 @@
       const filtered = CKNS_PRODUCTS.filter(p => p.category.includes(categoryKeyword));
       
       container.innerHTML = filtered.map(product => {
-        // Build color swatches with inline background colors
         const swatchesHtml = product.colors.map((c, i) => 
           `<div class="swatch ${i===0?'active':''}" style="background-color:${c.hex}" data-color="${c.hex}" data-img="${c.img}" data-name="${c.name}" title="${c.name}"></div>`
         ).join('');
 
-        // Build price
         let priceHtml = `$${product.price.toFixed(2)}`;
         if (product.comparePrice) priceHtml += `<span class="compare">$${product.comparePrice.toFixed(2)}</span>`;
         if (product.off) priceHtml += `<span class="off">${product.off}</span>`;
 
-        // Build badge
         let badgeHtml = '';
         if (product.badge) {
           const isSale = product.badge.includes('OFF') || product.badge.includes('%');
@@ -1384,7 +1377,6 @@
                 <div class="color-swatches" data-product="${product.id}">${swatchesHtml}</div>
                 <div class="product-shipping"><i class="fas fa-truck"></i> ${product.shipping}</div>
                 
-                <!-- Quantity Selector -->
                 <div class="qty-selector">
                   <button class="qty-btn-sm" onclick="event.preventDefault(); changeQty(this, -1)"><i class="fas fa-minus"></i></button>
                   <input type="number" class="qty-input" value="1" min="1" readonly>
@@ -1398,24 +1390,18 @@
         `;
       }).join('');
       
-      // Re-attach swatch click listeners for dynamically added items
+      // Re-attach swatch click listeners
       container.querySelectorAll('.color-swatches').forEach(swatchContainer => {
         swatchContainer.querySelectorAll('.swatch').forEach(swatch => {
           swatch.addEventListener('click', (e) => {
-            e.preventDefault(); // Stop link navigation
-            e.stopPropagation(); // Stop card click
-            
-            // Update active class
+            e.preventDefault(); e.stopPropagation();
             swatchContainer.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
             swatch.classList.add('active');
-
-            // CHANGE THE IMAGE
             const newImgUrl = swatch.dataset.img;
             const card = swatch.closest('.product-card');
             const imgDiv = card.querySelector('.product-img');
             if (newImgUrl && imgDiv) {
               imgDiv.style.backgroundImage = `url('${newImgUrl}')`;
-              // Update the card's data-img so if they add to cart, it uses the current color's image
               card.dataset.img = newImgUrl;
             }
           });
@@ -1432,9 +1418,7 @@
           const cy = rect.height / 2;
           const dx = (x - cx) / cx;
           const dy = (y - cy) / cy;
-          const tiltX = dy * 6;
-          const tiltY = -dx * 6;
-          card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-6px)`;
+          card.style.transform = `perspective(1000px) rotateX(${dy * 6}deg) rotateY(${-dx * 6}deg) translateY(-6px)`;
           card.style.setProperty('--mx', x + 'px');
           card.style.setProperty('--my', y + 'px');
         });
@@ -1444,13 +1428,12 @@
       });
     }
 
-    // Call render functions on load
     renderGrid("Rugs & flooring", "rugsGrid");
     renderGrid("Furnishings & decor", "furnishingsGrid");
     renderGrid("Home capes", "homecapesGrid");
 
     /* ============================================================
-       QUANTITY LOGIC
+       QUANTITY & CART LOGIC (WITH LOCALSTORAGE)
        ============================================================ */
     function changeQty(btn, delta) {
       const input = btn.parentElement.querySelector('.qty-input');
@@ -1460,12 +1443,8 @@
       input.value = val;
     }
 
-    /* ============================================================
-       CART LOGIC
-       ============================================================ */
-    let cart = [];
-    let cartCount = 0;
-    let cartTotal = 0;
+    // Retrieve cart from browser storage, or start empty
+    let cart = JSON.parse(localStorage.getItem('ckns_cart')) || [];
 
     function addToCart(btn) {
       const card = btn.closest('.product-card');
@@ -1507,10 +1486,13 @@
       const countEl = document.getElementById('cartCount');
       const totalEl = document.getElementById('cartTotal');
 
-      cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
-      cartTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const cartTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       countEl.textContent = cartCount;
       totalEl.textContent = '$' + cartTotal.toFixed(2);
+      
+      // Save to browser storage so cart persists across pages
+      localStorage.setItem('ckns_cart', JSON.stringify(cart));
 
       if (cart.length === 0) {
         itemsContainer.innerHTML = `
@@ -1572,9 +1554,36 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
     }
 
-    document.getElementById('stripeBtn').addEventListener('click', () => {
+    // Stripe Checkout Integration
+    document.getElementById('stripeBtn').addEventListener('click', async () => {
       if (cart.length === 0) { showToast('Your cart is empty'); return; }
-      alert('Stripe Checkout placeholder.\n\nReplace this with your actual Stripe Payment Link.\n\nTotal: $' + cartTotal.toFixed(2));
+      
+      const btn = document.getElementById('stripeBtn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Redirecting...';
+      btn.disabled = true;
+
+      try {
+        const WORKER_URL = 'https://ckns-checkout.swizziemorgan.workers.dev'; // Your Cloudflare Worker URL
+        const response = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cartItems: cart })
+        });
+        
+        const data = await response.json();
+        if (data.url) {
+          cart = [];
+          updateCartUI();
+          window.location.href = data.url;
+        } else {
+          throw new Error(data.error || 'Checkout failed');
+        }
+      } catch (error) {
+        showToast('Payment setup failed. Please try again.');
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
     });
 
     const headerWrap = document.getElementById('headerWrap');
@@ -1594,6 +1603,7 @@
     }, { threshold: 0.08 });
     revealEls.forEach(el => io.observe(el));
 
+    // Initialize cart on page load
     updateCartUI();
   </script>
 
