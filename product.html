@@ -4,21 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CKNS · Product Details</title>
+  
+  <!-- Custom Browser Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e2b2c'/><text x='50' y='55' font-family='Georgia, serif' font-size='45' fill='%239b7b5c' font-weight='bold' text-anchor='middle' dominant-baseline='middle'>C</text></svg>">
+  
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  
-  <!-- Reuse your main styles -->
+
+  <!-- Product Data -->
+  <script src="products.js"></script>
+
   <style>
-    /* Include all your main CSS here from index.html */
-    /* For brevity in this response, I'm including just the essential PDP styles. 
-       In your actual project, copy the entire <style> block from index.html and paste it here. */
-       
-    /* ... [PASTE YOUR ENTIRE CSS FROM INDEX.HTML HERE] ... */
-    
-    /* Additional PDP Specific Styles */
+    /* --- PASTE ALL YOUR MAIN CSS FROM INDEX.HTML HERE --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --bg: #faf9f7; --ink: #1e2b2c; --accent: #9b7b5c; --line: #ece8e2; --gold: #d4a830; }
+    html { scroll-behavior: smooth; }
+    body { background-color: var(--bg); font-family: 'Inter', sans-serif; color: #1e1e1e; line-height: 1.5; overflow-x: hidden; position: relative; }
+    .page-content { position: relative; z-index: 2; }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; font-weight: 500; letter-spacing: -0.02em; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+
+    /* Header */
+    .announcement { background: linear-gradient(90deg, #1e2b2c, #2d3f41, #1e2b2c); color: #f5f0ea; font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; text-align: center; padding: 11px 16px; font-weight: 500; }
+    .header-wrap { position: sticky; top: 0; z-index: 900; backdrop-filter: blur(14px); background: rgba(250, 249, 247, 0.82); border-bottom: 1px solid rgba(0,0,0,0.04); }
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 18px 0 14px; }
+    .logo { font-size: 1.9rem; font-family: 'Playfair Display', serif; font-weight: 600; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 4px; }
+    .logo span { color: var(--accent); font-weight: 400; font-size: 1.2rem; margin-left: 8px; font-family: 'Inter', sans-serif; }
+    .cart-trigger { position: relative; background: var(--ink); color: white; border: none; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; cursor: pointer; }
+    .cart-count { position: absolute; top: -6px; right: -6px; background: var(--accent); color: white; font-size: 0.7rem; font-weight: 700; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg); }
+
+    /* PDP Specific Styles */
     .product-page-wrap { padding: 60px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
     .pdp-image { width: 100%; height: 600px; background-size: cover; background-position: center; border-radius: 24px; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1); }
     .pdp-info h1 { font-size: 2.8rem; margin-bottom: 10px; color: var(--ink); line-height: 1.1; }
@@ -31,81 +49,135 @@
     .pdp-shipping i { color: var(--accent); font-size: 1.2rem; }
     .pdp-colors { margin-bottom: 30px; }
     .pdp-colors label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 12px; color: var(--ink); }
-    .pdp-actions { display: flex; gap: 16px; }
-    .pdp-actions .btn-add { padding: 18px 40px; font-size: 1rem; margin-top: 0; width: auto; flex: 1; }
+    
+    /* Swatches */
+    .color-swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+    .swatch { width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: border 0.2s, transform 0.15s; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .swatch:hover { transform: scale(1.1); }
+    .swatch.active { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(30,43,44,0.15); }
+
+    /* Action Buttons */
+    .pdp-actions { display: flex; flex-direction: column; gap: 12px; }
+    .pdp-action-row { display: flex; gap: 12px; }
+    .btn-add { background: #f2eee9; border: 1px solid #e4ddd6; padding: 18px 24px; border-radius: 40px; font-weight: 500; font-size: 1rem; cursor: pointer; transition: all 0.25s; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--ink); flex: 1; }
+    .btn-add:hover { background: var(--ink); color: white; border-color: var(--ink); }
+    
+    .btn-buy-now { background: var(--ink); color: white; border: none; padding: 18px 24px; border-radius: 40px; font-weight: 500; font-size: 1rem; cursor: pointer; transition: all 0.25s; display: flex; align-items: center; justify-content: center; gap: 10px; flex: 1; }
+    .btn-buy-now:hover { background: #2d3f41; transform: translateY(-2px); box-shadow: 0 10px 20px -8px rgba(30,43,44,0.5); }
+
+    .btn-custom { background: transparent; color: var(--accent); border: 1px dashed var(--accent); padding: 16px 24px; border-radius: 40px; font-weight: 500; font-size: 0.95rem; cursor: pointer; transition: all 0.25s; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; }
+    .btn-custom:hover { background: #f8f5f1; }
+
+    /* Cart Sidebar Styles */
+    .cart-overlay { position: fixed; inset: 0; background: rgba(20, 25, 25, 0.45); backdrop-filter: blur(6px); z-index: 1000; opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
+    .cart-overlay.open { opacity: 1; visibility: visible; }
+    .cart-sidebar { position: fixed; top: 0; right: 0; width: 440px; max-width: 100%; height: 100%; background: var(--bg); z-index: 1001; transform: translateX(100%); transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1); display: flex; flex-direction: column; box-shadow: -20px 0 60px rgba(0,0,0,0.18); }
+    .cart-sidebar.open { transform: translateX(0); }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; padding: 28px 28px 18px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #ffffff, var(--bg)); }
+    .cart-header h3 { font-size: 1.7rem; color: var(--ink); }
+    .cart-close { background: none; border: none; font-size: 1.3rem; color: #6b6b6b; cursor: pointer; transition: all 0.2s; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); }
+    .cart-close:hover { background: var(--ink); color: white; border-color: var(--ink); transform: rotate(90deg); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 20px 28px; }
+    .cart-empty { text-align: center; padding: 80px 0; color: #9b9b9b; }
+    .cart-empty i { font-size: 3rem; color: #ddd6ce; margin-bottom: 16px; display: block; }
+    .cart-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #f0ebe6; align-items: flex-start; }
+    .cart-item-img { width: 74px; height: 74px; border-radius: 14px; background-size: cover; background-position: center; flex-shrink: 0; }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-info h4 { font-size: 0.85rem; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+    .cart-item-info .item-brand { font-size: 0.65rem; color: var(--accent); text-transform: uppercase; }
+    .cart-item-info .item-price { font-size: 0.9rem; font-weight: 600; color: var(--ink); margin-top: 4px; font-family: 'Playfair Display', serif; }
+    .cart-item-actions { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #e4ddd6; background: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--ink); }
+    .qty-value { font-size: 0.85rem; font-weight: 600; min-width: 18px; text-align: center; }
+    .remove-item { background: none; border: none; color: #c0392b; font-size: 0.72rem; cursor: pointer; text-decoration: underline; margin-left: 4px; }
+    .cart-footer { padding: 22px 28px 28px; border-top: 1px solid var(--line); background: linear-gradient(0deg, #ffffff, var(--bg)); }
+    .cart-total { display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-bottom: 20px; font-family: 'Playfair Display', serif; }
+    .cart-total span:last-child { font-size: 1.5rem; color: var(--accent); }
+    .btn-stripe { background: var(--ink); border: none; padding: 17px 24px; border-radius: 40px; font-weight: 500; font-size: 0.95rem; color: white; cursor: pointer; transition: all 0.25s; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .btn-stripe:hover { background: #2d3f41; }
+
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--ink); color: white; padding: 14px 28px; border-radius: 40px; font-size: 0.9rem; z-index: 2000; opacity: 0; transition: opacity 0.35s, transform 0.35s; pointer-events: none; display: flex; align-items: center; gap: 10px; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast i { color: var(--gold); }
     .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); text-decoration: none; font-weight: 500; margin-bottom: 20px; transition: transform 0.2s; }
     .back-link:hover { transform: translateX(-4px); }
     
-    @media (max-width: 900px) {
-      .product-page-wrap { grid-template-columns: 1fr; gap: 40px; }
-      .pdp-image { height: 400px; }
-    }
+    @media (max-width: 900px) { .product-page-wrap { grid-template-columns: 1fr; gap: 40px; } .pdp-image { height: 400px; } .pdp-action-row { flex-direction: column; } }
   </style>
 </head>
 <body>
 
-  <!-- Include your Header / Announcement / Navbar here (copy from index.html) -->
+  <!-- Header -->
   <div class="announcement"><span>✦ Complimentary white glove delivery on furniture orders over $2,000 ✦</span></div>
-  <div class="header-wrap" id="headerWrap">
-    <!-- ... Copy navbar HTML from index.html ... -->
-    <nav class="navbar container" style="padding-top: 20px; padding-bottom: 20px;">
-        <a href="index.html" class="logo">CKNS <span>realty & deco</span></a>
-        <div class="nav-links">
-          <a href="index.html">Catalogue</a>
-          <button class="cart-trigger" id="cartToggle">
-            <i class="fas fa-shopping-bag"></i>
-            <span class="cart-count" id="cartCount">0</span>
-          </button>
-        </div>
+  <div class="header-wrap">
+    <nav class="navbar container">
+      <a href="/" class="logo">CKNS <span>realty & deco</span></a>
+      <div class="nav-links">
+        <a href="/">Catalogue</a>
+        <button class="cart-trigger" id="cartToggle">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
     </nav>
   </div>
 
+  <!-- Main Content -->
   <div class="container">
-    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Catalogue</a>
-    
-    <!-- The Product Content will be injected here -->
+    <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Back to Catalogue</a>
     <div id="productContent" class="product-page-wrap">
-      <!-- JS will populate this -->
+      <!-- JS will inject the product here -->
     </div>
   </div>
 
-  <!-- Include Cart Sidebar & Overlay (copy from index.html) -->
-  <!-- ... -->
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your cart</h3>
+      <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Your cart is empty.</p></div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <button class="btn-stripe" id="stripeBtn"><i class="fas fa-lock"></i> Proceed to checkout</button>
+    </div>
+  </aside>
 
-  <script src="products.js"></script>
+  <!-- Toast -->
+  <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Added to cart</span></div>
+
   <script>
-    // Parse URL for product ID
+    // --- 1. RENDER THE PRODUCT PAGE ---
     const urlParams = new URLSearchParams(window.location.search);
     const productId = urlParams.get('id');
     const product = CKNS_PRODUCTS.find(p => p.id === productId);
 
     if (!product) {
-      document.getElementById('productContent').innerHTML = `<h2 style="grid-column: 1/-1; text-align: center;">Product not found. <a href="index.html">Return to catalogue</a></h2>`;
+      document.getElementById('productContent').innerHTML = `<h2 style="grid-column: 1/-1; text-align: center;">Product not found. <a href="/">Return to catalogue</a></h2>`;
     } else {
-      // Update Page Title
       document.title = `${product.name} · CKNS`;
       
-      // Build Color Swatches
       let swatchesHtml = '';
       if (product.colors && product.colors.length > 0) {
         swatchesHtml = `
           <div class="pdp-colors">
             <label>Select Color</label>
             <div class="color-swatches">
-              ${product.colors.map((c, i) => `<div class="swatch ${i===0?'active':''}" style="background-color:${c}" data-color="${c}" onclick="selectSwatch(this)"></div>`).join('')}
+              ${product.colors.map((c, i) => `<div class="swatch ${i===0?'active':''}" style="background-color:${c.hex}" data-color="${c.hex}" data-name="${c.name}" data-img="${c.img}" onclick="selectSwatch(this)"></div>`).join('')}
             </div>
           </div>
         `;
       }
 
-      // Build Price HTML
       let priceHtml = `$${product.price.toFixed(2)}`;
       if (product.comparePrice) priceHtml += `<span class="compare">$${product.comparePrice.toFixed(2)}</span>`;
       if (product.off) priceHtml += `<span class="off">${product.off}</span>`;
 
-      // Render Product
       document.getElementById('productContent').innerHTML = `
-        <div class="pdp-image" style="background-image: url('${product.img}');"></div>
+        <div class="pdp-image" id="mainImage" style="background-image: url('${product.img}');"></div>
         <div class="pdp-info">
           <span class="pdp-brand">${product.brand}</span>
           <h1>${product.name}</h1>
@@ -120,53 +192,169 @@
           </div>
 
           <div class="pdp-actions">
-            <button class="btn-add" onclick="addToCartPDP()">
-              <i class="fas fa-plus"></i> <span>Add to cart</span>
-            </button>
+            <div class="pdp-action-row">
+              <button class="btn-add" onclick="addToCartPDP()">
+                <i class="fas fa-shopping-bag"></i> Add to cart
+              </button>
+              <button class="btn-buy-now" onclick="buyNowPDP()">
+                <i class="fas fa-bolt"></i> Buy Now
+              </button>
+            </div>
+            
+            <a href="custom-order.html" class="btn-custom">
+              <i class="fas fa-ruler-combined"></i> Request Custom Order
+            </a>
           </div>
-          
-          <!-- STRIPE INTEGRATION NOTE -->
-          <!-- When ready, you can replace the Add to Cart button with a direct Stripe Link -->
-          <!-- <a href="${product.stripeLink}" class="btn-stripe" style="text-decoration:none; justify-content:center;">Buy Now with Stripe</a> -->
-          
         </div>
       `;
     }
 
+    // --- 2. SWATCH LOGIC ---
     function selectSwatch(el) {
       document.querySelectorAll('.pdp-colors .swatch').forEach(s => s.classList.remove('active'));
       el.classList.add('active');
+      const newImg = el.dataset.img;
+      if(newImg) {
+        document.getElementById('mainImage').style.backgroundImage = `url('${newImg}')`;
+      }
     }
 
+    // --- 3. CART LOGIC (Shared with index.html) ---
+    let cart = JSON.parse(localStorage.getItem('ckns_cart')) || [];
+    
+    function updateCartUI() {
+      const itemsContainer = document.getElementById('cartItems');
+      const countEl = document.getElementById('cartCount');
+      const totalEl = document.getElementById('cartTotal');
+
+      const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const cartTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      
+      countEl.textContent = cartCount;
+      totalEl.textContent = '$' + cartTotal.toFixed(2);
+      localStorage.setItem('ckns_cart', JSON.stringify(cart));
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `<div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Your cart is empty.</p></div>`;
+        return;
+      }
+
+      itemsContainer.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div class="cart-item-img" style="background-image: url('${item.img}');"></div>
+          <div class="cart-item-info">
+            <div class="item-brand">${item.brand}</div>
+            <h4>${item.name}</h4>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
+              <span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:${item.color}; border:1px solid #e4ddd6;"></span>
+              <span style="font-size:0.7rem; color:#6b6b6b;">${item.colorName}</span>
+            </div>
+            <div class="item-price">$${item.price.toFixed(2)}</div>
+            <div class="cart-item-actions">
+              <button class="qty-btn" onclick="updateQty(${idx}, -1)"><i class="fas fa-minus"></i></button>
+              <span class="qty-value">${item.qty}</span>
+              <button class="qty-btn" onclick="updateQty(${idx}, 1)"><i class="fas fa-plus"></i></button>
+              <button class="remove-item" onclick="removeFromCart(${idx})">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    }
+    function removeFromCart(index) { cart.splice(index, 1); updateCartUI(); }
+
+    // --- 4. ADD TO CART / BUY NOW ---
     function addToCartPDP() {
       const activeSwatch = document.querySelector('.pdp-colors .swatch.active');
       const color = activeSwatch ? activeSwatch.dataset.color : '#ccc';
-      
-      // Re-use your existing cart logic (assuming cart array and updateCartUI are in scope)
-      // If you extracted cart logic to a separate file, call it here.
-      // For this standalone page, we simulate the addition:
+      const colorName = activeSwatch ? activeSwatch.dataset.name : 'Default';
+      const currentImg = activeSwatch ? activeSwatch.dataset.img : product.img;
       
       const existing = cart.find(item => item.id === product.id && item.color === color);
-      if (existing) existing.qty += 1;
-      else cart.push({ 
-        id: product.id, 
-        brand: product.brand, 
-        name: product.name, 
-        price: product.price, 
-        img: product.img, 
-        color: color, 
-        colorName: getColorName(color), 
-        qty: 1 
-      });
-
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ 
+          id: product.id, brand: product.brand, name: product.name, 
+          price: product.price, img: currentImg, color, colorName, qty: 1 
+        });
+      }
       updateCartUI();
-      showToast(`${product.brand} ${product.name} added`);
-      openCart(); // Optional: Open cart sidebar immediately
+      showToast(`${product.name} added to cart`);
+      openCart();
     }
 
-    // --- PASTE YOUR EXISTING CART LOGIC HERE (updateCartUI, getColorName, openCart, etc.) ---
-    // To keep this file clean, you should ideally move all cart logic into a `cart.js` file and include it here.
-    
+    function buyNowPDP() {
+      const activeSwatch = document.querySelector('.pdp-colors .swatch.active');
+      const color = activeSwatch ? activeSwatch.dataset.color : '#ccc';
+      const colorName = activeSwatch ? activeSwatch.dataset.name : 'Default';
+      const currentImg = activeSwatch ? activeSwatch.dataset.img : product.img;
+      
+      // Create a temporary cart with just this item
+      const buyNowCart = [{ 
+        id: product.id, brand: product.brand, name: product.name, 
+        price: product.price, img: currentImg, color, colorName, qty: 1 
+      }];
+      
+      // Send directly to Stripe
+      processStripeCheckout(buyNowCart);
+    }
+
+    // --- 5. STRIPE CHECKOUT LOGIC ---
+    async function processStripeCheckout(checkoutCart) {
+      const btn = document.querySelector('.btn-buy-now') || document.getElementById('stripeBtn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Redirecting...';
+      btn.disabled = true;
+
+      try {
+        const WORKER_URL = 'https://ckns-checkout.swizziemorgan.workers.dev'; // Your Worker URL
+        const response = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cartItems: checkoutCart })
+        });
+        const data = await response.json();
+        if (data.url) {
+          window.location.href = data.url;
+        } else { throw new Error(data.error); }
+      } catch (error) {
+        showToast('Payment setup failed. Please try again.');
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    }
+
+    // --- 6. UI EVENTS ---
+    const cartSidebar = document.getElementById('cartSidebar');
+    const cartOverlay = document.getElementById('cartOverlay');
+    function openCart() { cartSidebar.classList.add('open'); cartOverlay.classList.add('open'); }
+    function closeCart() { cartSidebar.classList.remove('open'); cartOverlay.classList.remove('open'); }
+    document.getElementById('cartToggle').addEventListener('click', openCart);
+    document.getElementById('cartClose').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    document.getElementById('stripeBtn').addEventListener('click', () => {
+      if (cart.length === 0) { showToast('Your cart is empty'); return; }
+      processStripeCheckout(cart);
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // Initialize Cart on Load
+    updateCartUI();
   </script>
 </body>
 </html>
