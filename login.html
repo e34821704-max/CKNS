@@ -115,11 +115,32 @@
       font-size: 0.85rem; text-align: center; margin-bottom: 14px; display: none; font-weight: 500;
     }
 
-    .loc-btn {
-      background: #f3ede6; border: 1px solid var(--line); color: var(--ink);
-      padding: 8px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    .loc-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .loc-status { font-size: 0.78rem; color: var(--muted); margin-left: 8px; }
+    .loc-btn {
+      background: #f3ede6;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .loc-btn:hover { border-color: var(--accent); background: #ebe2d8; }
+    .loc-btn:disabled { opacity: 0.6; cursor: wait; }
+    .loc-status {
+      font-size: 0.78rem;
+      color: var(--green);
+      font-weight: 500;
+      display: none;
+    }
+    .loc-status.error { color: var(--red); }
 
     @media (max-width: 600px) {
       .form-grid { grid-template-columns: 1fr; }
@@ -155,19 +176,20 @@
             <input type="text" id="reg-address" placeholder="123 Main St, Boston, MA 02110">
           </div>
           <div class="form-group">
+            <label>Country *</label>
+            <div class="loc-row">
+              <input type="text" id="reg-country" placeholder="United States" style="flex:1;">
+              <button type="button" class="loc-btn" id="loc-btn">Auto-detect</button>
+            </div>
+            <span class="loc-status" id="loc-status"></span>
+          </div>
+          <div class="form-group">
             <label>Date of Birth *</label>
             <input type="date" id="reg-dob">
           </div>
           <div class="form-group">
             <label>Username *</label>
             <input type="text" id="reg-username" placeholder="janedoe88">
-          </div>
-          <div class="form-group full">
-            <label>Real-time Location (Browser)</label>
-            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
-              <button type="button" class="loc-btn" id="loc-btn">📍 Detect My Location</button>
-              <span class="loc-status" id="loc-status">Not captured</span>
-            </div>
           </div>
         </div>
       </div>
@@ -225,7 +247,7 @@
 
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let isLoginMode = true;
-    let geo = { lat: null, lng: null, acc: null };
+    let geo = { lat: null, lng: null, acc: null, country: '' };
 
     function toggleMode() {
       isLoginMode = !isLoginMode;
@@ -261,27 +283,72 @@
       else bar.classList.add('strong');
     });
 
-    // Real-time location
-    document.getElementById('loc-btn').addEventListener('click', () => {
+    // Auto-detect country from browser location
+    document.getElementById('loc-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('loc-btn');
       const status = document.getElementById('loc-status');
+      const countryInput = document.getElementById('reg-country');
+
+      status.style.display = 'none';
+      status.classList.remove('error');
+
       if (!navigator.geolocation) {
-        status.textContent = 'Geolocation not supported.';
+        status.textContent = 'Geolocation not supported in this browser.';
+        status.classList.add('error');
+        status.style.display = 'inline';
         return;
       }
-      status.textContent = 'Detecting...';
+
+      btn.disabled = true;
+      btn.textContent = 'Detecting...';
+
       navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          geo = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy };
-          status.textContent = `Captured (${geo.lat.toFixed(4)}, ${geo.lng.toFixed(4)})`;
+        async (pos) => {
+          const { latitude, longitude, accuracy } = pos.coords;
+          geo.lat = latitude;
+          geo.lng = longitude;
+          geo.acc = accuracy;
+
+          try {
+            // Free reverse-geocode API (no key needed) to get just the country
+            const res = await fetch(
+              `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`
+            );
+            const data = await res.json();
+            const country = data.countryName || data.country || '';
+
+            if (country) {
+              geo.country = country;
+              countryInput.value = country;
+              status.textContent = `✓ Auto-filled: ${country}`;
+              status.style.display = 'inline';
+            } else {
+              status.textContent = 'Could not determine country. Please enter manually.';
+              status.classList.add('error');
+              status.style.display = 'inline';
+            }
+          } catch (err) {
+            status.textContent = 'Location found, but country lookup failed. Enter manually.';
+            status.classList.add('error');
+            status.style.display = 'inline';
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Auto-detect';
+          }
         },
-        () => { status.textContent = 'Permission denied or unavailable.'; },
+        () => {
+          btn.disabled = false;
+          btn.textContent = 'Auto-detect';
+          status.textContent = 'Permission denied or unavailable.';
+          status.classList.add('error');
+          status.style.display = 'inline';
+        },
         { enableHighAccuracy: true, timeout: 10000 }
       );
     });
 
     function validatePassword(pw) {
-      const ok = pw.length >= 8 && /[A-Z]/.test(pw) && /[a-z]/.test(pw) && /[0-9]/.test(pw);
-      return ok;
+      return pw.length >= 8 && /[A-Z]/.test(pw) && /[a-z]/.test(pw) && /[0-9]/.test(pw);
     }
 
     document.getElementById('auth-form').addEventListener('submit', async (e) => {
@@ -314,13 +381,14 @@
           const name = document.getElementById('reg-name').value.trim();
           const phone = document.getElementById('reg-phone').value.trim();
           const address = document.getElementById('reg-address').value.trim();
+          const country = document.getElementById('reg-country').value.trim();
           const dob = document.getElementById('reg-dob').value;
           const username = document.getElementById('reg-username').value.trim();
           const confirmPw = document.getElementById('confirm-password').value;
           const terms = document.getElementById('terms-check').checked;
           const updates = document.getElementById('updates-check').checked;
 
-          if (!name || !phone || !address || !dob || !username) {
+          if (!name || !phone || !address || !country || !dob || !username) {
             throw new Error('Please fill in all required registration fields.');
           }
           if (!validatePassword(password)) {
@@ -336,7 +404,7 @@
           const { data, error } = await supabaseClient.auth.signUp({
             email,
             password,
-            options: { data: { full_name: name, username } }
+            options: { data: { full_name: name, username, country } }
           });
           if (error) throw error;
 
@@ -346,6 +414,7 @@
               full_name: name,
               phone,
               mailing_address: address,
+              country: country,
               dob,
               username,
               latitude: geo.lat,
