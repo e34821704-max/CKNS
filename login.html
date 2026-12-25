@@ -1,1 +1,240 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CKNS · Login / Register</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e2b2c'/><text x='50' y='55' font-family='Georgia, serif' font-size='45' fill='%239b7b5c' font-weight='bold' text-anchor='middle' dominant-baseline='middle'>C</text></svg>">
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --bg: #f5f5f5; --ink: #1e2b2c; --accent: #9b7b5c; --red: #e53935; --line: #e0e0e0; }
+    
+    body {
+      background-color: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--ink) 0%, #2d3f41 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .logo-icon::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border: 1px solid rgba(212,168,48,0.3);
+      border-radius: 9px;
+    }
+    .logo-icon span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      z-index: 1;
+    }
+    
+    h2 {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      margin-bottom: 25px;
+      color: var(--ink);
+      font-size: 2rem;
+    }
+    
+    .form-group { margin-bottom: 15px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #333;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .form-group input:focus { border-color: var(--ink); }
+    
+    .btn-login {
+      width: 100%;
+      padding: 15px;
+      background: var(--ink);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 10px;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .btn-login:hover { background: #333; }
+    .btn-login:disabled { background: #ccc; cursor: not-allowed; }
+    
+    .toggle-text {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+    .toggle-text a {
+      color: var(--red);
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    
+    #error-msg {
+      background: #ffebee;
+      color: var(--red);
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      text-align: center;
+      margin-bottom: 15px;
+      display: none;
+      font-weight: 500;
+    }
+    
+    #success-msg {
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      text-align: center;
+      margin-bottom: 15px;
+      display: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <a href="/" class="logo-wrap">
+      <div class="logo-icon"><span>C</span></div>
+    </a>
+    
+    <h2 id="form-title">Welcome Back</h2>
+    <div id="error-msg"></div>
+    <div id="success-msg"></div>
+    
+    <form id="auth-form">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email" required placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn-login" id="submit-btn">Login</button>
+    </form>
+    
+    <div class="toggle-text">
+      <span id="toggle-msg">Don't have an account?</span> 
+      <a onclick="toggleMode()" id="toggle-link">Sign Up</a>
+    </div>
+  </div>
+
+  <!-- Supabase Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // ==========================================
+    // PASTE YOUR SUPABASE CREDENTIALS HERE
+    // ==========================================
+    const SUPABASE_URL = 'https://zdnrlkuzuuhtuwecbpmt.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY'; // <-- Replace with your anon public key
+    
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let isLoginMode = true;
+
+    function toggleMode() {
+      isLoginMode = !isLoginMode;
+      document.getElementById('form-title').textContent = isLoginMode ? 'Welcome Back' : 'Create Account';
+      document.getElementById('submit-btn').textContent = isLoginMode ? 'Login' : 'Sign Up';
+      document.getElementById('toggle-msg').textContent = isLoginMode ? "Don't have an account?" : "Already have an account?";
+      document.getElementById('toggle-link').textContent = isLoginMode ? 'Sign Up' : 'Login';
+      document.getElementById('error-msg').style.display = 'none';
+      document.getElementById('success-msg').style.display = 'none';
+    }
+
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const errorEl = document.getElementById('error-msg');
+      const successEl = document.getElementById('success-msg');
+      const submitBtn = document.getElementById('submit-btn');
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Processing...';
+      errorEl.style.display = 'none';
+      successEl.style.display = 'none';
+
+      try {
+        if (isLoginMode) {
+          // LOGIN LOGIC
+          const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          window.location.href = '/account.html'; // Redirect to account page on success
+        } else {
+          // SIGN UP LOGIC
+          const { error } = await supabaseClient.auth.signUp({ email, password });
+          if (error) throw error;
+          successEl.textContent = 'Registration successful! Check your email to confirm, or log in now.';
+          successEl.style.display = 'block';
+          setTimeout(() => toggleMode(), 2000);
+        }
+      } catch (error) {
+        errorEl.textContent = error.message;
+        errorEl.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = isLoginMode ? 'Login' : 'Sign Up';
+      }
+    });
+  </script>
+</body>
+</html>
