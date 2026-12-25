@@ -1,1 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CKNS · My Account</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e2b2c'/><text x='50' y='55' font-family='Georgia, serif' font-size='45' fill='%239b7b5c' font-weight='bold' text-anchor='middle' dominant-baseline='middle'>C</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --bg:#faf9f7; --ink:#1e2b2c; --accent:#9b7b5c; --line:#ece8e2; --muted:#6b6b6b; --green:#1f8a4c; }
+    body { background: var(--bg); font-family: 'Inter', sans-serif; color: #333; padding-bottom: 60px; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+    .header-wrap { background: #fff; border-bottom: 1px solid var(--line); padding: 16px 0; }
+    .navbar { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+    .logo span { color: var(--accent); font-size: 1rem; font-family: 'Inter', sans-serif; }
+    .back-link { color: var(--muted); text-decoration: none; font-size: 0.88rem; }
+    .back-link:hover { color: var(--accent); }
 
+    .account-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 20px;
+      padding: 34px; margin-top: 30px; box-shadow: 0 14px 40px -24px rgba(0,0,0,0.16);
+    }
+    h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--ink); margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 26px; }
+
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .info-box {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+    }
+    .info-box label {
+      display: block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.5px; color: var(--muted); margin-bottom: 4px;
+    }
+    .info-box span { font-size: 0.95rem; font-weight: 500; color: var(--ink); }
+
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--ink); margin: 30px 0 14px; }
+    .order-empty {
+      background: var(--bg); border: 1px dashed var(--line); border-radius: 14px;
+      padding: 26px; text-align: center; color: var(--muted); font-size: 0.9rem;
+    }
+
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .btn-logout {
+      background: #e53935; color: #fff; border: none; padding: 12px 24px;
+      border-radius: 40px; font-weight: 600; cursor: pointer; font-size: 0.88rem;
+    }
+    .btn-shop {
+      background: var(--ink); color: #fff; text-decoration: none; padding: 12px 24px;
+      border-radius: 40px; font-weight: 600; font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .account-card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-wrap">
+    <div class="container navbar">
+      <a href="index.html" class="logo">CKNS <span>realty & deco</span></a>
+      <a href="index.html" class="back-link">← Back to store</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="account-card">
+      <h1>My Account</h1>
+      <p class="subtitle" id="accountSubtitle">Loading your profile...</p>
+
+      <div class="info-grid">
+        <div class="info-box"><label>Full Name</label><span id="pName">—</span></div>
+        <div class="info-box"><label>Username</label><span id="pUsername">—</span></div>
+        <div class="info-box"><label>Email</label><span id="pEmail">—</span></div>
+        <div class="info-box"><label>Phone</label><span id="pPhone">—</span></div>
+        <div class="info-box"><label>Mailing Address</label><span id="pAddress">—</span></div>
+        <div class="info-box"><label>Date of Birth</label><span id="pDob">—</span></div>
+        <div class="info-box"><label>Saved Location</label><span id="pLoc">—</span></div>
+        <div class="info-box"><label>Marketing Updates</label><span id="pUpdates">—</span></div>
+      </div>
+
+      <h2 class="section-title">Order History</h2>
+      <div class="order-empty">
+        No orders yet. Completed Square checkouts will appear here once connected.
+      </div>
+
+      <div class="btn-row">
+        <a href="index.html" class="btn-shop">Continue Shopping</a>
+        <button class="btn-logout" onclick="logout()">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://zdnrlkuzuuhtuwecbpmt.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_uYB9WcOQnu2BxxJo9niuLQ_RbpsS3vK';
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function loadAccount() {
+      const { data: { user } } = await supabaseClient.auth.getUser();
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      document.getElementById('accountSubtitle').textContent = 'Signed in as ' + user.email;
+      document.getElementById('pEmail').textContent = user.email;
+
+      const { data: profile } = await supabaseClient
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .single();
+
+      if (profile) {
+        document.getElementById('pName').textContent = profile.full_name || '—';
+        document.getElementById('pUsername').textContent = profile.username || '—';
+        document.getElementById('pPhone').textContent = profile.phone || '—';
+        document.getElementById('pAddress').textContent = profile.mailing_address || '—';
+        document.getElementById('pDob').textContent = profile.dob || '—';
+        document.getElementById('pUpdates').textContent = profile.marketing_consent ? 'Subscribed' : 'Not subscribed';
+        document.getElementById('pLoc').textContent = (profile.latitude && profile.longitude)
+          ? `${profile.latitude.toFixed(4)}, ${profile.longitude.toFixed(4)}`
+          : 'Not shared';
+      }
+    }
+
+    async function logout() {
+      await supabaseClient.auth.signOut();
+      window.location.href = 'index.html';
+    }
+
+    loadAccount();
+  </script>
+</body>
+</html>
