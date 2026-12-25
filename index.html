@@ -209,7 +209,7 @@
     }
     .hero-banner h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 10px; }
     .hero-banner p { font-size: 1rem; opacity: 0.9; }
-    .hero-btn { background: var(--accent); color: white; padding: 12px 30px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .hero-btn { background: var(--accent); color: white; padding: 12px 30px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
 
     /* ============ SECTIONS ============ */
     .category-section { display: none; }
@@ -250,6 +250,7 @@
       background-size: cover;
       background-position: center;
       position: relative;
+      display: block;
     }
     
     .badge-container { position: absolute; top: 8px; left: 8px; display: flex; flex-direction: column; gap: 4px; z-index: 2; }
@@ -281,6 +282,7 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      text-decoration: none;
     }
 
     .price-row {
@@ -422,7 +424,7 @@
         </a>
         
         <div class="search-bar">
-          <input type="text" id="searchInput" placeholder="Search for rugs, furniture, decor...">
+          <input type="text" id="searchInput" placeholder="Search for rugs, furniture, decor..." oninput="filterProducts()">
           <button onclick="filterProducts()"><i class="fas fa-search"></i></button>
         </div>
         
@@ -456,13 +458,13 @@
         <h1>The Grand Home Event</h1>
         <p>Premium Four Hands furniture, hand-woven rugs, and luxury decor. Curated for your space.</p>
       </div>
-      <a href="#homecapes" class="hero-btn" onclick="switchCategory('Home capes')">Shop Collection</a>
+      <span class="hero-btn" onclick="switchCategory('Home capes')">Shop Collection</span>
     </div>
 
     <div id="rugs" class="category-section" data-category="Rugs & flooring">
       <div class="section-header">
         <h2>Rugs & Flooring</h2>
-        <a href="#">View All <i class="fas fa-chevron-right"></i></a>
+        <a onclick="switchCategory('Rugs & flooring')">View All <i class="fas fa-chevron-right"></i></a>
       </div>
       <div class="product-grid" id="rugsGrid"></div>
     </div>
@@ -470,7 +472,7 @@
     <div id="furnishings" class="category-section" data-category="Furnishings & decor">
       <div class="section-header">
         <h2>Furnishings & Decor</h2>
-        <a href="#">View All <i class="fas fa-chevron-right"></i></a>
+        <a onclick="switchCategory('Furnishings & decor')">View All <i class="fas fa-chevron-right"></i></a>
       </div>
       <div class="product-grid" id="furnishingsGrid"></div>
     </div>
@@ -478,7 +480,7 @@
     <div id="homecapes" class="category-section" data-category="Home capes">
       <div class="section-header">
         <h2>Home Capes · Four Hands</h2>
-        <a href="#">View All <i class="fas fa-chevron-right"></i></a>
+        <a onclick="switchCategory('Home capes')">View All <i class="fas fa-chevron-right"></i></a>
       </div>
       <div class="product-grid" id="homecapesGrid"></div>
     </div>
@@ -486,7 +488,7 @@
     <div id="floors" class="category-section" data-category="Floors">
       <div class="section-header">
         <h2>Floors</h2>
-        <a href="#">View All <i class="fas fa-chevron-right"></i></a>
+        <a onclick="switchCategory('Floors')">View All <i class="fas fa-chevron-right"></i></a>
       </div>
       <div class="product-grid" id="floorsGrid"></div>
     </div>
@@ -494,7 +496,7 @@
     <div id="lights" class="category-section" data-category="Lights">
       <div class="section-header">
         <h2>Lights</h2>
-        <a href="#">View All <i class="fas fa-chevron-right"></i></a>
+        <a onclick="switchCategory('Lights')">View All <i class="fas fa-chevron-right"></i></a>
       </div>
       <div class="product-grid" id="lightsGrid"></div>
     </div>
@@ -502,7 +504,7 @@
     <div id="kidsdeco" class="category-section" data-category="Kids Deco">
       <div class="section-header">
         <h2>Kids Deco</h2>
-        <a href="#">View All <i class="fas fa-chevron-right"></i></a>
+        <a onclick="switchCategory('Kids Deco')">View All <i class="fas fa-chevron-right"></i></a>
       </div>
       <div class="product-grid" id="kidsdecoGrid"></div>
     </div>
@@ -587,7 +589,7 @@
     const WORKER_URL = 'https://ckns-checkout.swizziemorgan.workers.dev';
 
     /* ============================================================
-       RENDER GRID (with size dropdown + color image swap)
+       RENDER GRID (FIXED: no accidental redirect on select/click)
        ============================================================ */
     function renderGrid(categoryKeyword, containerId) {
       const container = document.getElementById(containerId);
@@ -608,46 +610,46 @@
         ).join('');
 
         return `
-          <div class="product-card" data-id="${product.id}" data-brand="${product.brand}" data-name="${product.name}" data-price="${sizes[0].price}" data-size="${sizes[0].name}" data-img="${product.img}">
-            <a href="product.html?id=${product.id}" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; height:100%;">
-              <div class="product-img" style="background-image: url('${product.img}');">
-                <div class="badge-container">
-                  ${product.badge ? `<span class="product-badge new">${product.badge}</span>` : ''}
-                  <span class="product-badge">${discount}</span>
-                </div>
-              </div>
-              <div class="product-info">
-                <div class="product-name">${product.brand} ${product.name}</div>
-                
-                <div class="price-row">
-                  <span class="price-current">$${sizes[0].price.toFixed(2)}</span>
-                  ${product.comparePrice ? `<span class="price-compare">$${product.comparePrice.toFixed(2)}</span>` : ''}
-                </div>
-                
-                <div class="rating-row">
-                  <span class="stars">★★★★★</span>
-                  <span>${product.rating || '4.8'}</span>
-                  <span>(${product.sold || '500+'} sold)</span>
-                </div>
-
-                <div class="color-swatches">${swatchesHtml}</div>
-
-                <select class="size-select" onchange="event.preventDefault(); changeSize(this)">
-                  ${sizesHtml}
-                </select>
-                
-                <div class="qty-selector">
-                  <button class="qty-btn-sm" onclick="event.preventDefault(); changeQty(this, -1)">-</button>
-                  <input type="number" class="qty-input" value="1" min="1" readonly>
-                  <button class="qty-btn-sm" onclick="event.preventDefault(); changeQty(this, 1)">+</button>
-                </div>
-
-                <button class="btn-add" 
-                  ${product.stock > 0 ? `onclick="event.preventDefault(); addToCart(this)"` : `disabled style="background:#ccc; cursor:not-allowed;"`}>
-                  ${product.stock > 0 ? 'Add to Cart' : 'Out of Stock'}
-                </button>
+          <div class="product-card" data-id="${product.id}" data-brand="${product.brand}" data-name="${product.name}" data-price="${sizes[0].price}" data-size="${sizes[0].name}" data-img="${product.img}" data-category="${product.category}">
+            
+            <a class="product-img" href="product.html?id=${product.id}" style="background-image: url('${product.img}');">
+              <div class="badge-container">
+                ${product.badge ? `<span class="product-badge new">${product.badge}</span>` : ''}
+                <span class="product-badge">${discount}</span>
               </div>
             </a>
+
+            <div class="product-info">
+              <a class="product-name" href="product.html?id=${product.id}">${product.brand} ${product.name}</a>
+              
+              <div class="price-row">
+                <span class="price-current">$${sizes[0].price.toFixed(2)}</span>
+                ${product.comparePrice ? `<span class="price-compare">$${product.comparePrice.toFixed(2)}</span>` : ''}
+              </div>
+              
+              <div class="rating-row">
+                <span class="stars">★★★★★</span>
+                <span>${product.rating || '4.8'}</span>
+                <span>(${product.sold || '500+'} sold)</span>
+              </div>
+
+              <div class="color-swatches">${swatchesHtml}</div>
+
+              <select class="size-select" onclick="event.preventDefault(); event.stopPropagation();" onchange="event.preventDefault(); changeSize(this)">
+                ${sizesHtml}
+              </select>
+              
+              <div class="qty-selector">
+                <button class="qty-btn-sm" onclick="event.preventDefault(); event.stopPropagation(); changeQty(this, -1)">-</button>
+                <input type="number" class="qty-input" value="1" min="1" readonly onclick="event.preventDefault(); event.stopPropagation();">
+                <button class="qty-btn-sm" onclick="event.preventDefault(); event.stopPropagation(); changeQty(this, 1)">+</button>
+              </div>
+
+              <button class="btn-add" 
+                ${product.stock > 0 ? `onclick="event.preventDefault(); event.stopPropagation(); addToCart(this)"` : `disabled style="background:#ccc; cursor:not-allowed;"`}>
+                ${product.stock > 0 ? 'Add to Cart' : 'Out of Stock'}
+              </button>
+            </div>
           </div>
         `;
       }).join('');
@@ -660,9 +662,9 @@
             swatch.classList.add('active');
             const newImgUrl = swatch.dataset.img;
             const card = swatch.closest('.product-card');
-            const imgDiv = card.querySelector('.product-img');
-            if (newImgUrl && imgDiv) {
-              imgDiv.style.backgroundImage = `url('${newImgUrl}')`;
+            const imgLink = card.querySelector('.product-img');
+            if (newImgUrl && imgLink) {
+              imgLink.style.backgroundImage = `url('${newImgUrl}')`;
               card.dataset.img = newImgUrl;
             }
           });
@@ -692,6 +694,7 @@
       document.querySelectorAll('#categoryTabs a').forEach(a => {
         a.classList.toggle('active-cat', a.dataset.cat === cat);
       });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     document.querySelectorAll('#categoryTabs a[data-cat]').forEach(tab => {
@@ -703,6 +706,24 @@
 
     // Default: show all sections
     switchCategory('all');
+
+    /* ============================================================
+       SEARCH / FILTER
+       ============================================================ */
+    function filterProducts() {
+      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      
+      // Reset to show all sections first
+      document.querySelectorAll('.category-section').forEach(sec => sec.classList.add('active-section'));
+      document.querySelectorAll('#categoryTabs a').forEach(a => a.classList.remove('active-cat'));
+      const allTab = document.querySelector('#categoryTabs a[data-cat="all"]');
+      if (allTab) allTab.classList.add('active-cat');
+
+      document.querySelectorAll('.product-card').forEach(card => {
+        const text = `${card.dataset.brand} ${card.dataset.name} ${card.dataset.category}`.toLowerCase();
+        card.style.display = (!query || text.includes(query)) ? '' : 'none';
+      });
+    }
 
     /* ============================================================
        CART LOGIC
@@ -828,7 +849,6 @@
       btn.disabled = true;
 
       try {
-        // Include color + size in the Square line item name
         const squareCart = cart.map(item => ({
           ...item,
           name: `${item.name}${item.colorName ? ' — ' + item.colorName : ''}${item.size ? ' / ' + item.size : ''}`
