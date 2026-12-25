@@ -23,6 +23,7 @@
       --accent: #9b7b5c;
       --red: #e53935;
       --line: #e0e0e0;
+      --whatsapp: #25D366;
     }
 
     body {
@@ -224,7 +225,7 @@
       padding-bottom: 10px;
     }
     .section-header h2 { font-size: 1.5rem; font-weight: 800; text-transform: uppercase; color: var(--ink); }
-    .section-header a { color: var(--red); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+    .section-header a { color: var(--red); font-size: 0.85rem; font-weight: 600; text-decoration: none; cursor: pointer; }
 
     /* ============ PRODUCT GRID ============ */
     .product-grid {
@@ -284,6 +285,7 @@
       overflow: hidden;
       text-decoration: none;
     }
+    .product-name:hover { color: var(--ink); text-decoration: underline; }
 
     .price-row {
       display: flex;
@@ -391,6 +393,27 @@
     .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--ink); color: white; padding: 12px 24px; border-radius: 30px; font-weight: 600; font-size: 0.85rem; z-index: 2000; opacity: 0; transition: all 0.3s; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* FLOATING WHATSAPP BUTTON */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 72px;
+      right: 20px;
+      background: var(--whatsapp);
+      color: #fff;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      z-index: 999;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.08); }
+
     .footer { padding: 40px 0; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 30px; border-top: 1px solid var(--line); margin-top: 40px; background: white; }
     .footer .brand p { margin: 18px 0; color: #6b6b6b; font-size: 0.9rem; max-width: 280px; }
     .footer h4 { font-weight: 700; font-size: 0.9rem; text-transform: uppercase; color: var(--ink); margin-bottom: 15px; }
@@ -398,11 +421,12 @@
     .footer ul li { margin-bottom: 10px; }
     .footer ul a { text-decoration: none; color: #6b6b6b; font-size: 0.85rem; transition: color 0.2s; }
     .footer ul a:hover { color: var(--red); }
+    .footer .wa-link i { color: var(--whatsapp); margin-right: 4px; }
     .copyright { grid-column: 1 / -1; text-align: center; color: #9b9b9b; font-size: 0.75rem; padding-top: 20px; border-top: 1px solid var(--line); margin-top: 20px; }
 
     @media (max-width: 1200px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
     @media (max-width: 900px) { .product-grid { grid-template-columns: repeat(3, 1fr); } .hero-banner { flex-direction: column; text-align: center; gap: 20px; } .footer { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } .header-top { flex-wrap: wrap; } .search-bar { order: 3; width: 100%; max-width: none; margin-top: 10px; } .trust-bar { font-size: 0.6rem; } .footer { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } .header-top { flex-wrap: wrap; } .search-bar { order: 3; width: 100%; max-width: none; margin-top: 10px; } .trust-bar { font-size: 0.6rem; } .footer { grid-template-columns: 1fr; } .whatsapp-float { bottom: 65px; right: 14px; width: 48px; height: 48px; font-size: 1.5rem; } }
   </style>
 </head>
 <body>
@@ -546,6 +570,11 @@
         <li><a href="terms.html">Terms & Conditions</a></li>
         <li><a href="feedback.html">Leave Feedback</a></li>
         <li><a href="mailto:info@cknsworld.store">info@cknsworld.store</a></li>
+        <li>
+          <a class="wa-link" href="https://wa.me/18572689887?text=Hello%20CKNS%2C%20I%20have%20a%20question%20about%20your%20products." target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+        </li>
       </ul>
     </div>
     <div class="copyright">
@@ -561,6 +590,13 @@
     <div><i class="fas fa-undo"></i> 14-Day Returns</div>
     <div><i class="fas fa-headset"></i> 24/7 Support</div>
   </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="whatsapp-float" 
+     href="https://wa.me/18572689887?text=Hello%20CKNS%2C%20I%20have%20a%20question%20about%20your%20products." 
+     target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
 
   <div class="cart-overlay" id="cartOverlay"></div>
   <aside class="cart-sidebar" id="cartSidebar">
@@ -589,7 +625,7 @@
     const WORKER_URL = 'https://ckns-checkout.swizziemorgan.workers.dev';
 
     /* ============================================================
-       RENDER GRID (FIXED: no accidental redirect on select/click)
+       RENDER GRID (no accidental redirect on select/click)
        ============================================================ */
     function renderGrid(categoryKeyword, containerId) {
       const container = document.getElementById(containerId);
@@ -704,7 +740,6 @@
       });
     });
 
-    // Default: show all sections
     switchCategory('all');
 
     /* ============================================================
@@ -713,7 +748,6 @@
     function filterProducts() {
       const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       
-      // Reset to show all sections first
       document.querySelectorAll('.category-section').forEach(sec => sec.classList.add('active-section'));
       document.querySelectorAll('#categoryTabs a').forEach(a => a.classList.remove('active-cat'));
       const allTab = document.querySelector('#categoryTabs a[data-cat="all"]');
