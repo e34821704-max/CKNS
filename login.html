@@ -9,68 +9,19 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root { --bg:#faf9f7; --ink:#1e2b2c; --accent:#9b7b5c; --red:#e53935; --line:#ece8e2; --muted:#6b6b6b; --green:#1f8a4c; }
-    body {
-      background: var(--bg);
-      font-family: 'Inter', sans-serif;
-      color: #333;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 30px 16px;
-    }
-    .login-container {
-      width: 100%;
-      max-width: 620px;
-      background: white;
-      padding: 40px;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    }
+    body { background: var(--bg); font-family: 'Inter', sans-serif; color: #333; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 30px 16px; }
+    .login-container { width: 100%; max-width: 620px; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
     .logo-wrap { display: flex; justify-content: center; margin-bottom: 24px; text-decoration: none; }
-    .logo-icon {
-      width: 50px; height: 50px;
-      background: linear-gradient(135deg, var(--ink) 0%, #2d3f41 100%);
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      position: relative;
-    }
-    .logo-icon::after {
-      content: ''; position: absolute; inset: 2px;
-      border: 1px solid rgba(212,168,48,0.3); border-radius: 9px;
-    }
-    .logo-icon span {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.8rem; font-weight: 700; color: var(--accent); z-index: 1;
-    }
-    h2 {
-      font-family: 'Playfair Display', serif;
-      text-align: center;
-      margin-bottom: 20px;
-      color: var(--ink);
-      font-size: 2rem;
-    }
+    .logo-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--ink) 0%, #2d3f41 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .logo-icon::after { content: ''; position: absolute; inset: 2px; border: 1px solid rgba(212,168,48,0.3); border-radius: 9px; }
+    .logo-icon span { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--accent); z-index: 1; }
+    h2 { font-family: 'Playfair Display', serif; text-align: center; margin-bottom: 20px; color: var(--ink); font-size: 2rem; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .full { grid-column: 1 / -1; }
     .form-group { margin-bottom: 14px; }
-    .form-group label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: #333;
-    }
-    .form-group input, .form-group select {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.92rem;
-      outline: none;
-    }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; color: #333; }
+    .form-group input { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 0.92rem; outline: none; }
     .form-group input:focus { border-color: var(--ink); }
-
     .pw-hint { font-size: 0.72rem; color: var(--muted); margin-top: 5px; line-height: 1.4; }
     .pw-strength { margin-top: 6px; display: flex; gap: 4px; }
     .pw-strength span { flex: 1; height: 5px; border-radius: 4px; background: #eee; }
@@ -78,137 +29,58 @@
     .pw-strength.fair span:nth-child(-n+2) { background: #f5a623; }
     .pw-strength.good span:nth-child(-n+3) { background: #7ac143; }
     .pw-strength.strong span { background: var(--green); }
-
-    .checkbox-box {
-      display: flex; align-items: flex-start; gap: 10px;
-      margin-top: 12px; font-size: 0.8rem; color: #444; line-height: 1.45;
-    }
+    .checkbox-box { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; font-size: 0.8rem; color: #444; line-height: 1.45; }
     .checkbox-box input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--ink); flex-shrink: 0; }
     .checkbox-box a { color: var(--accent); text-decoration: none; font-weight: 600; }
-
-    .btn-login {
-      width: 100%;
-      padding: 15px;
-      background: var(--ink);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      margin-top: 14px;
-      text-transform: uppercase;
-      transition: background 0.2s;
-    }
+    .btn-login { width: 100%; padding: 15px; background: var(--ink); color: white; border: none; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 14px; text-transform: uppercase; transition: background 0.2s; }
     .btn-login:hover { background: #2d3f41; }
     .btn-login:disabled { background: #ccc; cursor: not-allowed; }
-
     .toggle-text { text-align: center; margin-top: 18px; font-size: 0.85rem; color: #666; }
     .toggle-text a { color: var(--red); cursor: pointer; text-decoration: none; font-weight: 600; }
-
-    #error-msg {
-      background: #ffebee; color: #b3261e; padding: 11px; border-radius: 6px;
-      font-size: 0.85rem; text-align: center; margin-bottom: 14px; display: none; font-weight: 500;
-    }
-    #success-msg {
-      background: #eaf7ef; color: #1f8a4c; padding: 11px; border-radius: 6px;
-      font-size: 0.85rem; text-align: center; margin-bottom: 14px; display: none; font-weight: 500;
-    }
-
-    .loc-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .loc-btn {
-      background: #f3ede6;
-      border: 1px solid var(--line);
-      color: var(--ink);
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
+    #error-msg { background: #ffebee; color: #b3261e; padding: 11px; border-radius: 6px; font-size: 0.85rem; text-align: center; margin-bottom: 14px; display: none; font-weight: 500; }
+    #success-msg { background: #eaf7ef; color: #1f8a4c; padding: 11px; border-radius: 6px; font-size: 0.85rem; text-align: center; margin-bottom: 14px; display: none; font-weight: 500; }
+    .loc-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .loc-btn { background: #f3ede6; border: 1px solid var(--line); color: var(--ink); padding: 8px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
     .loc-btn:hover { border-color: var(--accent); background: #ebe2d8; }
-    .loc-btn:disabled { opacity: 0.6; cursor: wait; }
-    .loc-status {
-      font-size: 0.78rem;
-      color: var(--green);
-      font-weight: 500;
-      display: none;
-    }
+    .loc-status { font-size: 0.78rem; color: var(--green); font-weight: 500; display: none; }
     .loc-status.error { color: var(--red); }
-
-    @media (max-width: 600px) {
-      .form-grid { grid-template-columns: 1fr; }
-      .login-container { padding: 24px; }
-    }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .login-container { padding: 24px; } }
   </style>
 </head>
 <body>
 
   <div class="login-container">
-    <a href="/" class="logo-wrap">
-      <div class="logo-icon"><span>C</span></div>
-    </a>
-
+    <a href="/" class="logo-wrap"><div class="logo-icon"><span>C</span></div></a>
     <h2 id="form-title">Welcome Back</h2>
     <div id="error-msg"></div>
     <div id="success-msg"></div>
 
     <form id="auth-form" novalidate>
-      <!-- Registration-only fields -->
       <div id="register-fields" style="display:none;">
         <div class="form-grid">
-          <div class="form-group">
-            <label>Full Name *</label>
-            <input type="text" id="reg-name" placeholder="Jane Doe">
-          </div>
-          <div class="form-group">
-            <label>Phone Number *</label>
-            <input type="tel" id="reg-phone" placeholder="+1 (857) 000-0000">
-          </div>
-          <div class="form-group full">
-            <label>Mailing Address *</label>
-            <input type="text" id="reg-address" placeholder="123 Main St, Boston, MA 02110">
-          </div>
+          <div class="form-group"><label>Full Name *</label><input type="text" id="reg-name" placeholder="Jane Doe"></div>
+          <div class="form-group"><label>Phone Number *</label><input type="tel" id="reg-phone" placeholder="+1 (857) 000-0000"></div>
+          <div class="form-group full"><label>Mailing Address *</label><input type="text" id="reg-address" placeholder="123 Main St, Boston, MA 02110"></div>
           <div class="form-group">
             <label>Country *</label>
             <div class="loc-row">
               <input type="text" id="reg-country" placeholder="United States" style="flex:1;">
-              <button type="button" class="loc-btn" id="loc-btn">Autofill</button>
+              <button type="button" class="loc-btn" id="loc-btn">Auto-detect</button>
             </div>
             <span class="loc-status" id="loc-status"></span>
           </div>
-          <div class="form-group">
-            <label>Date of Birth *</label>
-            <input type="date" id="reg-dob">
-          </div>
-          <div class="form-group">
-            <label>Username *</label>
-            <input type="text" id="reg-username" placeholder="janedoe88">
-          </div>
+          <div class="form-group"><label>Date of Birth *</label><input type="date" id="reg-dob"></div>
+          <div class="form-group"><label>Username *</label><input type="text" id="reg-username" placeholder="janedoe88"></div>
         </div>
       </div>
 
-      <!-- Common fields -->
       <div class="form-grid">
-        <div class="form-group full">
-          <label>Email Address *</label>
-          <input type="email" id="email" required placeholder="you@example.com">
-        </div>
+        <div class="form-group full"><label>Email Address *</label><input type="email" id="email" required placeholder="you@example.com"></div>
         <div class="form-group">
           <label>Password *</label>
           <input type="password" id="password" required placeholder="••••••••">
-          <div class="pw-hint" id="pw-hint" style="display:none;">
-            Min 8 chars, include uppercase, lowercase, and a number. Symbol recommended.
-          </div>
-          <div class="pw-strength" id="pw-strength" style="display:none;">
-            <span></span><span></span><span></span><span></span>
-          </div>
+          <div class="pw-hint" id="pw-hint" style="display:none;">Min 8 chars, include uppercase, lowercase, and a number. Symbol recommended.</div>
+          <div class="pw-strength" id="pw-strength" style="display:none;"><span></span><span></span><span></span><span></span></div>
         </div>
         <div class="form-group" id="confirm-group" style="display:none;">
           <label>Confirm Password *</label>
@@ -216,35 +88,21 @@
         </div>
       </div>
 
-      <!-- Consent -->
       <div id="consent-box" style="display:none;">
-        <label class="checkbox-box">
-          <input type="checkbox" id="terms-check">
-          <span>I agree to the <a href="terms.html" target="_blank">Terms & Conditions</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.</span>
-        </label>
-        <label class="checkbox-box">
-          <input type="checkbox" id="updates-check" checked>
-          <span>Yes, send me CKNS product updates, new arrivals, and promotions.</span>
-        </label>
+        <label class="checkbox-box"><input type="checkbox" id="terms-check"><span>I agree to the <a href="terms.html" target="_blank">Terms & Conditions</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.</span></label>
+        <label class="checkbox-box"><input type="checkbox" id="updates-check" checked><span>Yes, send me CKNS product updates, new arrivals, and promotions.</span></label>
       </div>
 
       <button type="submit" class="btn-login" id="submit-btn">Login</button>
     </form>
 
-    <div class="toggle-text">
-      <span id="toggle-msg">Don't have an account?</span>
-      <a onclick="toggleMode()" id="toggle-link">Sign Up</a>
-    </div>
+    <div class="toggle-text"><span id="toggle-msg">Don't have an account?</span> <a onclick="toggleMode()" id="toggle-link">Sign Up</a></div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // ==========================================
-    // SUPABASE CREDENTIALS
-    // ==========================================
     const SUPABASE_URL = 'https://zdnrlkuzuuhtuwecbpmt.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_uYB9WcOQnu2BxxJo9niuLQ_RbpsS3vK';
-
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let isLoginMode = true;
     let geo = { lat: null, lng: null, acc: null, country: '' };
@@ -255,18 +113,15 @@
       document.getElementById('submit-btn').textContent = isLoginMode ? 'Login' : 'Sign Up';
       document.getElementById('toggle-msg').textContent = isLoginMode ? "Don't have an account?" : "Already have an account?";
       document.getElementById('toggle-link').textContent = isLoginMode ? 'Sign Up' : 'Login';
-
       document.getElementById('register-fields').style.display = isLoginMode ? 'none' : 'block';
       document.getElementById('confirm-group').style.display = isLoginMode ? 'none' : 'block';
       document.getElementById('consent-box').style.display = isLoginMode ? 'none' : 'block';
       document.getElementById('pw-hint').style.display = isLoginMode ? 'none' : 'block';
       document.getElementById('pw-strength').style.display = isLoginMode ? 'none' : 'flex';
-
       document.getElementById('error-msg').style.display = 'none';
       document.getElementById('success-msg').style.display = 'none';
     }
 
-    // Password strength meter
     document.getElementById('password').addEventListener('input', (e) => {
       if (isLoginMode) return;
       const pw = e.target.value;
@@ -283,62 +138,48 @@
       else bar.classList.add('strong');
     });
 
-    // Auto-detect country from browser location
     document.getElementById('loc-btn').addEventListener('click', async () => {
       const btn = document.getElementById('loc-btn');
       const status = document.getElementById('loc-status');
       const countryInput = document.getElementById('reg-country');
-
       status.style.display = 'none';
       status.classList.remove('error');
-
       if (!navigator.geolocation) {
-        status.textContent = 'Geolocation not supported in this browser.';
+        status.textContent = 'Geolocation not supported.';
         status.classList.add('error');
         status.style.display = 'inline';
         return;
       }
-
       btn.disabled = true;
       btn.textContent = 'Detecting...';
-
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
           const { latitude, longitude, accuracy } = pos.coords;
-          geo.lat = latitude;
-          geo.lng = longitude;
-          geo.acc = accuracy;
-
+          geo.lat = latitude; geo.lng = longitude; geo.acc = accuracy;
           try {
-            // Free reverse-geocode API (no key needed) to get just the country
-            const res = await fetch(
-              `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`
-            );
+            const res = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`);
             const data = await res.json();
             const country = data.countryName || data.country || '';
-
             if (country) {
               geo.country = country;
               countryInput.value = country;
               status.textContent = `✓ Auto-filled: ${country}`;
               status.style.display = 'inline';
             } else {
-              status.textContent = 'Could not determine country. Please enter manually.';
+              status.textContent = 'Could not detect country. Enter manually.';
               status.classList.add('error');
               status.style.display = 'inline';
             }
-          } catch (err) {
-            status.textContent = 'Location found, but country lookup failed. Enter manually.';
+          } catch {
+            status.textContent = 'Country lookup failed. Enter manually.';
             status.classList.add('error');
             status.style.display = 'inline';
           } finally {
-            btn.disabled = false;
-            btn.textContent = 'Auto-detect';
+            btn.disabled = false; btn.textContent = 'Auto-detect';
           }
         },
         () => {
-          btn.disabled = false;
-          btn.textContent = 'Auto-detect';
+          btn.disabled = false; btn.textContent = 'Auto-detect';
           status.textContent = 'Permission denied or unavailable.';
           status.classList.add('error');
           status.style.display = 'inline';
@@ -356,10 +197,8 @@
       const errorEl = document.getElementById('error-msg');
       const successEl = document.getElementById('success-msg');
       const submitBtn = document.getElementById('submit-btn');
-
       errorEl.style.display = 'none';
       successEl.style.display = 'none';
-
       const email = document.getElementById('email').value.trim();
       const password = document.getElementById('password').value;
 
@@ -368,7 +207,6 @@
         errorEl.style.display = 'block';
         return;
       }
-
       submitBtn.disabled = true;
       submitBtn.textContent = 'Processing...';
 
@@ -388,47 +226,42 @@
           const terms = document.getElementById('terms-check').checked;
           const updates = document.getElementById('updates-check').checked;
 
-          if (!name || !phone || !address || !country || !dob || !username) {
-            throw new Error('Please fill in all required registration fields.');
-          }
-          if (!validatePassword(password)) {
-            throw new Error('Password must be at least 8 characters and include uppercase, lowercase, and a number.');
-          }
-          if (password !== confirmPw) {
-            throw new Error('Passwords do not match.');
-          }
-          if (!terms) {
-            throw new Error('You must accept the Terms & Conditions and Privacy Policy.');
-          }
+          if (!name || !phone || !address || !country || !dob || !username) throw new Error('Please fill in all required fields.');
+          if (!validatePassword(password)) throw new Error('Password must be at least 8 characters and include uppercase, lowercase, and a number.');
+          if (password !== confirmPw) throw new Error('Passwords do not match.');
+          if (!terms) throw new Error('You must accept the Terms & Conditions and Privacy Policy.');
 
           const { data, error } = await supabaseClient.auth.signUp({
-            email,
-            password,
+            email, password,
             options: { data: { full_name: name, username, country } }
           });
           if (error) throw error;
+          if (!data.user) throw new Error('Could not create account. Please try again.');
 
-          if (data.user) {
-            await supabaseClient.from('profiles').upsert({
-              id: data.user.id,
-              full_name: name,
-              phone,
-              mailing_address: address,
-              country: country,
-              dob,
-              username,
-              latitude: geo.lat,
-              longitude: geo.lng,
-              location_accuracy: geo.acc,
-              marketing_consent: updates,
-              terms_accepted: terms
-            });
+          const { error: profileErr } = await supabaseClient.from('profiles').upsert({
+            id: data.user.id,
+            full_name: name,
+            phone,
+            mailing_address: address,
+            country,
+            dob,
+            username,
+            latitude: geo.lat,
+            longitude: geo.lng,
+            location_accuracy: geo.acc,
+            marketing_consent: updates,
+            terms_accepted: terms
+          }, { onConflict: 'id' });
+
+          if (profileErr) {
+            console.warn('Profile upsert error:', profileErr);
+            throw new Error('Account created, but saving profile details failed: ' + profileErr.message);
           }
 
           if (data.session) {
             window.location.href = '/account.html';
           } else {
-            successEl.textContent = 'Registration successful! Check your email to confirm, or log in now.';
+            successEl.textContent = 'Registration successful! Please check your email to confirm, then log in.';
             successEl.style.display = 'block';
             setTimeout(() => toggleMode(), 2500);
           }
