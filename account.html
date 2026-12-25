@@ -46,10 +46,12 @@
       background: #e53935; color: #fff; border: none; padding: 12px 24px;
       border-radius: 40px; font-weight: 600; cursor: pointer; font-size: 0.88rem;
     }
+    .btn-logout:hover { background: #c62828; }
     .btn-shop {
       background: var(--ink); color: #fff; text-decoration: none; padding: 12px 24px;
       border-radius: 40px; font-weight: 600; font-size: 0.88rem;
     }
+    .btn-shop:hover { background: #2d3f41; }
 
     @media (max-width: 640px) {
       .info-grid { grid-template-columns: 1fr; }
@@ -77,8 +79,8 @@
         <div class="info-box"><label>Email</label><span id="pEmail">—</span></div>
         <div class="info-box"><label>Phone</label><span id="pPhone">—</span></div>
         <div class="info-box"><label>Mailing Address</label><span id="pAddress">—</span></div>
+        <div class="info-box"><label>Country</label><span id="pCountry">—</span></div>
         <div class="info-box"><label>Date of Birth</label><span id="pDob">—</span></div>
-        <div class="info-box"><label>Saved Location</label><span id="pLoc">—</span></div>
         <div class="info-box"><label>Marketing Updates</label><span id="pUpdates">—</span></div>
       </div>
 
@@ -121,11 +123,9 @@
         document.getElementById('pUsername').textContent = profile.username || '—';
         document.getElementById('pPhone').textContent = profile.phone || '—';
         document.getElementById('pAddress').textContent = profile.mailing_address || '—';
+        document.getElementById('pCountry').textContent = profile.country || '—';
         document.getElementById('pDob').textContent = profile.dob || '—';
         document.getElementById('pUpdates').textContent = profile.marketing_consent ? 'Subscribed' : 'Not subscribed';
-        document.getElementById('pLoc').textContent = (profile.latitude && profile.longitude)
-          ? `${profile.latitude.toFixed(4)}, ${profile.longitude.toFixed(4)}`
-          : 'Not shared';
       }
     }
 
