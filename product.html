@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CKNS · Product Details</title>
   
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e2b2c'/><text x='50' y='55' font-family='Georgia, serif' font-size='45' fill='%239b7b5c' font-weight='bold' text-anchor='middle' dominant-baseline='middle'>C</text></svg>">
   
-  <!-- Fonts & Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
@@ -21,7 +19,6 @@
     body { background-color: var(--bg); font-family: 'Inter', sans-serif; color: #333; padding-bottom: 60px; }
     .container { max-width: 1400px; margin: 0 auto; padding: 0 16px; }
 
-    /* ============ HEADER ============ */
     .promo-bar { background: var(--red); color: white; text-align: center; font-size: 0.75rem; font-weight: 600; padding: 8px; letter-spacing: 0.5px; }
     
     .header-wrap {
@@ -34,7 +31,6 @@
     }
     .navbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
 
-    /* ============ LOGO ============ */
     .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
     .logo-icon {
       width: 48px; height: 48px; background: linear-gradient(135deg, var(--ink) 0%, #2d3f41 100%);
@@ -53,7 +49,6 @@
     .cart-trigger { position: relative; }
     .cart-count { position: absolute; top: -8px; right: -10px; background: var(--red); color: white; font-size: 0.65rem; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 
-    /* ============ PDP LAYOUT ============ */
     .product-page-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
     .pdp-image { width: 100%; height: 500px; background-size: cover; background-position: center; border-radius: 4px; }
     
@@ -72,13 +67,30 @@
     
     .pdp-shipping { display: flex; align-items: center; gap: 10px; color: #333; font-size: 0.9rem; margin-bottom: 20px; padding: 12px; background: #f9f9f9; border-radius: 4px; border: 1px solid #eee; font-weight: 500; }
     
-    .pdp-colors { margin-bottom: 20px; }
-    .pdp-colors label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; color: #333; }
-    .color-swatches { display: flex; gap: 10px; }
+    .pdp-colors, .pdp-sizes { margin-bottom: 20px; }
+    .pdp-colors label, .pdp-sizes label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; color: #333; }
+    .color-swatches { display: flex; gap: 10px; flex-wrap: wrap; }
     .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
     .swatch.active { border-color: var(--ink); }
 
-    /* Actions */
+    .size-options { display: flex; gap: 8px; flex-wrap: wrap; }
+    .size-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .size-btn.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: white;
+    }
+
     .pdp-actions { display: flex; flex-direction: column; gap: 12px; }
     .pdp-action-row { display: flex; gap: 12px; }
     
@@ -90,7 +102,6 @@
 
     .stock-warning { color: var(--red); font-size: 0.85rem; font-weight: 700; margin-top: 10px; text-align: center; }
 
-    /* ============ STICKY BOTTOM TRUST BAR ============ */
     .trust-bar {
       position: fixed; bottom: 0; left: 0; width: 100%; background: white;
       border-top: 1px solid var(--line); display: flex; justify-content: space-around;
@@ -100,30 +111,25 @@
     .trust-bar div { display: flex; align-items: center; gap: 6px; }
     .trust-bar i { color: var(--accent); font-size: 1rem; }
 
-    /* ============ CART SIDEBAR ============ */
     .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; opacity: 0; visibility: hidden; transition: opacity 0.3s; }
     .cart-overlay.open { opacity: 1; visibility: visible; }
     .cart-sidebar { position: fixed; top: 0; right: 0; width: 380px; max-width: 100%; height: 100%; background: white; z-index: 1001; transform: translateX(100%); transition: transform 0.3s; display: flex; flex-direction: column; }
     .cart-sidebar.open { transform: translateX(0); }
-    
     .cart-header { padding: 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
     .cart-header h3 { font-size: 1.2rem; font-weight: 800; text-transform: uppercase; }
     .cart-close { background: none; border: none; font-size: 1.2rem; cursor: pointer; }
-    
     .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
     .cart-empty { text-align: center; padding: 50px 0; color: #999; font-weight: 500; }
     .cart-empty i { font-size: 3rem; margin-bottom: 10px; color: #ddd; }
-
     .cart-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
     .cart-item-img { width: 70px; height: 70px; border-radius: 4px; background-size: cover; background-position: center; }
     .cart-item-info { flex: 1; }
     .cart-item-info h4 { font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; }
+    .cart-item-meta { font-size: 0.7rem; color: #777; margin-bottom: 4px; }
     .cart-item-info .item-price { color: var(--red); font-weight: 800; font-size: 1rem; margin-bottom: 6px; }
-    
     .cart-item-actions { display: flex; align-items: center; gap: 10px; }
     .qty-btn { width: 24px; height: 24px; border: 1px solid #ddd; background: white; cursor: pointer; border-radius: 4px; font-weight: bold; }
     .remove-item { background: none; border: none; color: #999; font-size: 0.7rem; text-decoration: underline; cursor: pointer; }
-
     .cart-footer { padding: 20px; border-top: 1px solid var(--line); background: #fafafa; }
     .cart-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.2rem; margin-bottom: 15px; }
     .btn-checkout { background: var(--red); color: white; border: none; padding: 15px; border-radius: 4px; font-weight: 800; font-size: 1rem; cursor: pointer; width: 100%; text-transform: uppercase; }
@@ -187,9 +193,6 @@
   <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Added</span></div>
 
   <script>
-    // ==========================================
-    // SQUARE CHECKOUT WORKER CONFIGURATION
-    // ==========================================
     const WORKER_URL = 'https://ckns-checkout.swizziemorgan.workers.dev';
 
     /* ============================================================
@@ -204,8 +207,14 @@
     } else {
       document.title = `${product.name} · CKNS`;
       
+      const sizes = product.sizes && product.sizes.length ? product.sizes : [{ name: 'Standard', price: product.price }];
+
       let swatchesHtml = product.colors.map((c, i) => 
         `<div class="swatch ${i===0?'active':''}" style="background-color:${c.hex}" data-color="${c.hex}" data-name="${c.name}" data-img="${c.img}" onclick="selectSwatch(this)"></div>`
+      ).join('');
+
+      let sizesHtml = sizes.map((s, i) =>
+        `<button class="size-btn ${i === 0 ? 'active' : ''}" data-size="${s.name}" data-price="${s.price}" onclick="selectSize(this)">${s.name}</button>`
       ).join('');
 
       const discount = product.off || (product.comparePrice ? Math.round((1 - product.price / product.comparePrice) * 100) + '% OFF' : 'SALE');
@@ -224,7 +233,7 @@
           </div>
 
           <div class="pdp-price-row">
-            <span class="pdp-price">$${product.price.toFixed(2)}</span>
+            <span class="pdp-price" id="pdpPrice">$${sizes[0].price.toFixed(2)}</span>
             ${product.comparePrice ? `<span class="pdp-compare">$${product.comparePrice.toFixed(2)}</span>` : ''}
             <span class="pdp-off">${discount}</span>
           </div>
@@ -239,6 +248,11 @@
           <div class="pdp-colors">
             <label>Color: <span id="selectedColorName" style="font-weight: 400;">${product.colors[0].name}</span></label>
             <div class="color-swatches">${swatchesHtml}</div>
+          </div>
+
+          <div class="pdp-sizes">
+            <label>Size: <span id="selectedSizeName" style="font-weight: 400;">${sizes[0].name}</span></label>
+            <div class="size-options">${sizesHtml}</div>
           </div>
 
           <div class="pdp-actions">
@@ -272,8 +286,15 @@
       document.getElementById('mainImage').style.backgroundImage = `url('${el.dataset.img}')`;
     }
 
+    function selectSize(el) {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('selectedSizeName').textContent = el.dataset.size;
+      document.getElementById('pdpPrice').textContent = '$' + parseFloat(el.dataset.price).toFixed(2);
+    }
+
     /* ============================================================
-       2. CART LOGIC (Shared)
+       2. CART LOGIC
        ============================================================ */
     let cart = JSON.parse(localStorage.getItem('ckns_cart')) || [];
     
@@ -299,6 +320,7 @@
           <div class="cart-item-img" style="background-image: url('${item.img}');"></div>
           <div class="cart-item-info">
             <h4>${item.name}</h4>
+            <div class="cart-item-meta">${item.colorName || ''} ${item.size ? '· ' + item.size : ''}</div>
             <div class="item-price">$${item.price.toFixed(2)}</div>
             <div class="cart-item-actions">
               <button class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
@@ -323,15 +345,19 @@
       const color = activeSwatch.dataset.color;
       const colorName = activeSwatch.dataset.name;
       const currentImg = activeSwatch.dataset.img;
+
+      const activeSize = document.querySelector('.size-btn.active');
+      const size = activeSize ? activeSize.dataset.size : 'Standard';
+      const price = activeSize ? parseFloat(activeSize.dataset.price) : product.price;
       
-      const existing = cart.find(item => item.id === product.id && item.color === color);
+      const existing = cart.find(item => item.id === product.id && item.color === color && item.size === size);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ id: product.id, brand: product.brand, name: product.name, price: product.price, img: currentImg, color, colorName, qty: 1 });
+        cart.push({ id: product.id, brand: product.brand, name: product.name, price, img: currentImg, color, colorName, size, qty: 1 });
       }
       updateCartUI();
-      showToast(`${product.name} added`);
+      showToast(`${product.name} (${size}) added`);
       openCart();
     }
 
@@ -354,7 +380,7 @@
     }
 
     /* ============================================================
-       3. SQUARE CHECKOUT LOGIC
+       3. SQUARE CHECKOUT
        ============================================================ */
     document.getElementById('checkoutBtn').addEventListener('click', async () => {
       if (cart.length === 0) { showToast('Your cart is empty'); return; }
@@ -365,10 +391,15 @@
       btn.disabled = true;
 
       try {
+        const squareCart = cart.map(item => ({
+          ...item,
+          name: `${item.name}${item.colorName ? ' — ' + item.colorName : ''}${item.size ? ' / ' + item.size : ''}`
+        }));
+
         const response = await fetch(WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ cartItems: cart })
+          body: JSON.stringify({ cartItems: squareCart })
         });
         const data = await response.json();
         if (data.url) {
