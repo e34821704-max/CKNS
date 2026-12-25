@@ -33,7 +33,7 @@
       color: #333;
       line-height: 1.4;
       overflow-x: hidden;
-      padding-bottom: 60px; /* Space for sticky footer */
+      padding-bottom: 60px;
     }
 
     .container { max-width: 1600px; margin: 0 auto; padding: 0 16px; }
@@ -67,7 +67,7 @@
       gap: 20px;
     }
 
-    /* ============ NEW DESIGNED LOGO ============ */
+    /* ============ LOGO ============ */
     .logo {
       display: flex;
       align-items: center;
@@ -165,7 +165,6 @@
       background: none;
       border: none;
       color: var(--ink);
-      font-size: 1.2rem;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -175,6 +174,7 @@
       font-weight: 500;
       gap: 4px;
     }
+    .header-icons i { font-size: 1.2rem; }
     .cart-trigger { position: relative; }
     .cart-count {
       position: absolute;
@@ -239,7 +239,7 @@
     .section-header h2 { font-size: 1.5rem; font-weight: 800; text-transform: uppercase; color: var(--ink); }
     .section-header a { color: var(--red); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
 
-    /* ============ PRODUCT GRID (DENSE) ============ */
+    /* ============ PRODUCT GRID ============ */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -314,15 +314,11 @@
       margin-bottom: 8px;
     }
     .rating-row .stars { color: #ffb400; }
-    
-    .sold-text { font-size: 0.65rem; color: #999; margin-bottom: 8px; }
 
-    /* Swatches */
     .color-swatches { display: flex; gap: 4px; margin-bottom: 8px; flex-wrap: wrap; }
     .swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #ccc; cursor: pointer; }
     .swatch.active { border: 2px solid var(--ink); }
 
-    /* Quantity & Button */
     .qty-selector {
       display: flex;
       border: 1px solid #ddd;
@@ -393,9 +389,9 @@
 
     .cart-footer { padding: 20px; border-top: 1px solid var(--line); background: #fafafa; }
     .cart-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.2rem; margin-bottom: 15px; }
-    .btn-stripe { background: var(--red); color: white; border: none; padding: 15px; border-radius: 4px; font-weight: 800; font-size: 1rem; cursor: pointer; width: 100%; text-transform: uppercase; }
+    .btn-checkout { background: var(--red); color: white; border: none; padding: 15px; border-radius: 4px; font-weight: 800; font-size: 1rem; cursor: pointer; width: 100%; text-transform: uppercase; }
+    .btn-checkout:disabled { background: #ccc; cursor: not-allowed; }
     
-    /* Toast */
     .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--ink); color: white; padding: 12px 24px; border-radius: 30px; font-weight: 600; font-size: 0.85rem; z-index: 2000; opacity: 0; transition: all 0.3s; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -409,7 +405,6 @@
     .footer ul a:hover { color: var(--red); }
     .copyright { grid-column: 1 / -1; text-align: center; color: #9b9b9b; font-size: 0.75rem; padding-top: 20px; border-top: 1px solid var(--line); margin-top: 20px; }
 
-    /* Responsive */
     @media (max-width: 1200px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
     @media (max-width: 900px) { .product-grid { grid-template-columns: repeat(3, 1fr); } .hero-banner { flex-direction: column; text-align: center; gap: 20px; } .footer { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 600px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } .header-top { flex-wrap: wrap; } .search-bar { order: 3; width: 100%; max-width: none; margin-top: 10px; } .trust-bar { font-size: 0.6rem; } .footer { grid-template-columns: 1fr; } }
@@ -425,7 +420,6 @@
     <div class="container">
       <div class="header-top">
         
-        <!-- NEW DESIGNED LOGO -->
         <a href="/" class="logo">
           <div class="logo-icon"><span>C</span></div>
           <div class="logo-text">
@@ -435,12 +429,12 @@
         </a>
         
         <div class="search-bar">
-          <input type="text" placeholder="Search for rugs, furniture, decor...">
-          <button><i class="fas fa-search"></i></button>
+          <input type="text" id="searchInput" placeholder="Search for rugs, furniture, decor...">
+          <button onclick="filterProducts()"><i class="fas fa-search"></i></button>
         </div>
         
         <div class="header-icons">
-          <a href="#"><i class="far fa-user"></i> Account</a>
+          <a href="login.html" id="accountBtn"><i class="far fa-user"></i> <span id="accountText">Account</span></a>
           <button class="cart-trigger" id="cartToggle">
             <i class="fas fa-shopping-bag"></i> Cart
             <span class="cart-count" id="cartCount">0</span>
@@ -565,7 +559,7 @@
         <span>Subtotal</span>
         <span id="cartTotal">$0.00</span>
       </div>
-      <button class="btn-stripe" id="stripeBtn">Checkout Now</button>
+      <button class="btn-checkout" id="checkoutBtn">Checkout Now</button>
     </div>
   </aside>
 
@@ -573,10 +567,9 @@
 
   <script>
     // ==========================================
-    // PAYMENT GATEWAY CONFIGURATION
+    // SQUARE CHECKOUT WORKER CONFIGURATION
     // ==========================================
-    const ACTIVE_PAYMENT_GATEWAY = 'stripe'; 
-    const YOUR_EMAIL_FOR_INVOICES = "info@cknsworld.store"; 
+    const WORKER_URL = 'https://ckns-checkout.swizziemorgan.workers.dev';
 
     /* ============================================================
        DYNAMIC PRODUCT RENDERING
@@ -625,7 +618,6 @@
                   <button class="qty-btn-sm" onclick="event.preventDefault(); changeQty(this, 1)">+</button>
                 </div>
 
-                <!-- STOCK LOGIC APPLIED HERE -->
                 <button class="btn-add" 
                   ${product.stock > 0 ? `onclick="event.preventDefault(); addToCart(this)"` : `disabled style="background:#ccc; cursor:not-allowed;"`}>
                   ${product.stock > 0 ? 'Add to Cart' : 'Out of Stock'}
@@ -761,58 +753,35 @@
     }
 
     /* ============================================================
-       CHECKOUT LOGIC (SWITCHER)
+       SQUARE CHECKOUT LOGIC
        ============================================================ */
-    document.getElementById('stripeBtn').addEventListener('click', async () => {
+    document.getElementById('checkoutBtn').addEventListener('click', async () => {
       if (cart.length === 0) { showToast('Your cart is empty'); return; }
       
-      const btn = document.getElementById('stripeBtn');
+      const btn = document.getElementById('checkoutBtn');
       const originalText = btn.innerHTML;
       btn.innerHTML = 'Processing...';
       btn.disabled = true;
 
-      if (ACTIVE_PAYMENT_GATEWAY === 'stripe') {
-        try {
-          const WORKER_URL = 'https://ckns-checkout.swizziemorgan.workers.dev';
-          const response = await fetch(WORKER_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ cartItems: cart })
-          });
-          
-          const data = await response.json();
-          if (data.url) {
-            cart = [];
-            updateCartUI();
-            window.location.href = data.url;
-          } else {
-            throw new Error(data.error);
-          }
-        } catch (error) {
-          showToast('Payment setup failed. Please try again.');
-          btn.innerHTML = originalText;
-          btn.disabled = false;
-        }
-      } 
-      else {
-        try {
-          let orderDetails = cart.map(item => `${item.qty}x ${item.name} - $${item.price.toFixed(2)}`).join('\n');
-          const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0).toFixed(2);
-          
-          await fetch(`https://formsubmit.co/ajax/${YOUR_EMAIL_FOR_INVOICES}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ _subject: `New Order`, Total: `$${total}`, Order_Details: orderDetails })
-          });
-
+      try {
+        const response = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cartItems: cart })
+        });
+        
+        const data = await response.json();
+        if (data.url) {
           cart = [];
           updateCartUI();
-          window.location.href = '/success.html?method=invoice';
-        } catch (error) {
-          showToast('Failed to send order.');
-          btn.innerHTML = originalText;
-          btn.disabled = false;
+          window.location.href = data.url;
+        } else {
+          throw new Error(data.error || 'Payment setup failed');
         }
+      } catch (error) {
+        showToast('Payment setup failed. Please try again.');
+        btn.innerHTML = originalText;
+        btn.disabled = false;
       }
     });
 
