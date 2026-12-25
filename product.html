@@ -34,7 +34,7 @@
     }
     .navbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
 
-    /* ============ NEW DESIGNED LOGO ============ */
+    /* ============ LOGO ============ */
     .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
     .logo-icon {
       width: 48px; height: 48px; background: linear-gradient(135deg, var(--ink) 0%, #2d3f41 100%);
@@ -48,7 +48,8 @@
     .logo-subtitle { font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 3px; color: var(--accent); margin-top: 3px; }
 
     .header-icons { display: flex; align-items: center; gap: 20px; }
-    .header-icons a, .header-icons button { background: none; border: none; color: var(--ink); font-size: 1.2rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; text-decoration: none; font-size: 0.7rem; font-weight: 500; gap: 4px; }
+    .header-icons a, .header-icons button { background: none; border: none; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; text-decoration: none; font-size: 0.7rem; font-weight: 500; gap: 4px; }
+    .header-icons i { font-size: 1.2rem; }
     .cart-trigger { position: relative; }
     .cart-count { position: absolute; top: -8px; right: -10px; background: var(--red); color: white; font-size: 0.65rem; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 
@@ -125,7 +126,8 @@
 
     .cart-footer { padding: 20px; border-top: 1px solid var(--line); background: #fafafa; }
     .cart-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.2rem; margin-bottom: 15px; }
-    .btn-stripe { background: var(--red); color: white; border: none; padding: 15px; border-radius: 4px; font-weight: 800; font-size: 1rem; cursor: pointer; width: 100%; text-transform: uppercase; }
+    .btn-checkout { background: var(--red); color: white; border: none; padding: 15px; border-radius: 4px; font-weight: 800; font-size: 1rem; cursor: pointer; width: 100%; text-transform: uppercase; }
+    .btn-checkout:disabled { background: #ccc; cursor: not-allowed; }
     
     .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--ink); color: white; padding: 12px 24px; border-radius: 30px; font-weight: 600; font-size: 0.85rem; z-index: 2000; opacity: 0; transition: all 0.3s; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -140,7 +142,6 @@
   <div class="header-wrap">
     <div class="container navbar">
       
-      <!-- NEW DESIGNED LOGO -->
       <a href="/" class="logo">
         <div class="logo-icon"><span>C</span></div>
         <div class="logo-text">
@@ -163,7 +164,6 @@
     <div id="productContent" class="product-page-wrap"></div>
   </div>
 
-  <!-- Sticky Trust Bar -->
   <div class="trust-bar">
     <div><i class="fas fa-shield-alt"></i> Secure Payment</div>
     <div><i class="fas fa-truck"></i> Fast Delivery</div>
@@ -180,7 +180,7 @@
     <div class="cart-items" id="cartItems"></div>
     <div class="cart-footer">
       <div class="cart-total"><span>Subtotal</span><span id="cartTotal">$0.00</span></div>
-      <button class="btn-stripe" id="stripeBtn">Checkout Now</button>
+      <button class="btn-checkout" id="checkoutBtn">Checkout Now</button>
     </div>
   </aside>
 
@@ -188,10 +188,9 @@
 
   <script>
     // ==========================================
-    // PAYMENT GATEWAY CONFIGURATION
+    // SQUARE CHECKOUT WORKER CONFIGURATION
     // ==========================================
-    const ACTIVE_PAYMENT_GATEWAY = 'stripe'; 
-    const YOUR_EMAIL_FOR_INVOICES = "info@cknsworld.store";
+    const WORKER_URL = 'https://ckns-checkout.swizziemorgan.workers.dev';
 
     /* ============================================================
        1. RENDER THE PRODUCT PAGE
@@ -355,47 +354,34 @@
     }
 
     /* ============================================================
-       3. CHECKOUT LOGIC (SWITCHER)
+       3. SQUARE CHECKOUT LOGIC
        ============================================================ */
-    document.getElementById('stripeBtn').addEventListener('click', async () => {
+    document.getElementById('checkoutBtn').addEventListener('click', async () => {
       if (cart.length === 0) { showToast('Your cart is empty'); return; }
       
-      const btn = document.getElementById('stripeBtn');
+      const btn = document.getElementById('checkoutBtn');
       const originalText = btn.innerHTML;
       btn.innerHTML = 'Processing...';
       btn.disabled = true;
 
-      if (ACTIVE_PAYMENT_GATEWAY === 'stripe') {
-        try {
-          const WORKER_URL = 'https://ckns-checkout.swizziemorgan.workers.dev';
-          const response = await fetch(WORKER_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ cartItems: cart })
-          });
-          const data = await response.json();
-          if (data.url) { window.location.href = data.url; } 
-          else { throw new Error(data.error); }
-        } catch (error) {
-          showToast('Payment setup failed.');
-          btn.innerHTML = originalText;
-          btn.disabled = false;
+      try {
+        const response = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cartItems: cart })
+        });
+        const data = await response.json();
+        if (data.url) {
+          cart = [];
+          updateCartUI();
+          window.location.href = data.url;
+        } else {
+          throw new Error(data.error || 'Failed to create payment link');
         }
-      } else {
-        try {
-          let orderDetails = cart.map(item => `${item.qty}x ${item.name} - $${item.price.toFixed(2)}`).join('\n');
-          const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0).toFixed(2);
-          await fetch(`https://formsubmit.co/ajax/${YOUR_EMAIL_FOR_INVOICES}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ _subject: `New Order`, Total: `$${total}`, Order_Details: orderDetails })
-          });
-          window.location.href = '/success.html?method=invoice';
-        } catch (error) {
-          showToast('Failed to send order.');
-          btn.innerHTML = originalText;
-          btn.disabled = false;
-        }
+      } catch (error) {
+        showToast('Payment setup failed. Please try again.');
+        btn.innerHTML = originalText;
+        btn.disabled = false;
       }
     });
 
