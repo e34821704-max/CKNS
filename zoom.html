@@ -429,12 +429,12 @@
             <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
           </svg>
         </span>
-        [Company Name]
+        Exxon Mobil
       </a>
       <ul class="nav-links">
         <li><a href="#details">Details</a></li>
         <li><a href="#agenda">Agenda</a></li>
-        <li><a href="#join" class="nav-cta">Join Meeting</a></li>
+        <li><a href="https://zoom.us/join" target="_blank" rel="noopener" class="nav-cta">Join Meeting</a></li>
       </ul>
     </nav>
   </header>
@@ -450,19 +450,18 @@
       </p>
 
       <div class="hero-actions">
-        <a href="#join" class="btn btn-primary">
+        <a href="https://zoom.us/join" target="_blank" rel="noopener" class="btn btn-primary">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="23 7 16 12 23 17 23 7"></polygon>
             <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
           </svg>
           Join Meeting
         </a>
-        <a href="#" class="btn btn-secondary">
+        <a href="https://zoom.com" target="_blank" rel="noopener" class="btn btn-secondary">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
           Install Zoom Professional
         </a>
@@ -501,7 +500,7 @@
         <span class="win-dot r"></span>
         <span class="win-dot y"></span>
         <span class="win-dot g"></span>
-        <span class="preview-title">Meeting Preview — [Company Name]</span>
+        <span class="preview-title">Meeting Preview — Exxon Mobil</span>
       </div>
       <div class="preview-stage">
         <div class="avatar-grid">
@@ -633,7 +632,7 @@
     <div class="join-box">
       <h2>Ready to join?</h2>
       <p>Click below to enter the meeting room. Your microphone will be muted on entry.</p>
-      <a href="#" class="btn btn-primary" id="joinBtn">
+      <a href="https://zoom.us/join" target="_blank" rel="noopener" class="btn btn-primary" id="joinBtn">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="23 7 16 12 23 17 23 7"></polygon>
           <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
@@ -646,11 +645,11 @@
 
   <!-- ===== Footer ===== -->
   <footer>
-    © [Year] [Company Name]. All rights reserved. · <a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a>
+    © [Year] Exxon Mobil. All rights reserved. · <a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a>
   </footer>
 
   <script>
-    // Smooth-scroll for in-page links
+    // Smooth-scroll for in-page anchor links only
     document.querySelectorAll('a[href^="#"]').forEach(function (link) {
       link.addEventListener('click', function (e) {
         var target = document.querySelector(this.getAttribute('href'));
@@ -659,13 +658,6 @@
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       });
-    });
-
-    // Join button — replace with your real meeting URL
-    document.getElementById('joinBtn').addEventListener('click', function (e) {
-      e.preventDefault();
-      // window.location.href = 'https://your-meeting-platform.com/join/xxxx';
-      alert('Replace this handler with your meeting URL.');
     });
   </script>
 
