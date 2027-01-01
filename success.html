@@ -23,6 +23,7 @@
   <h1 id="pageTitle">Thank you!</h1>
   <p id="pageMessage">Your order has been received.</p>
 
+  <!-- Optional post-checkout marketing opt-in (unchecked by default) -->
   <div class="optin-box" id="optinBox" style="display:none;">
     <label for="success-marketing">
       <input type="checkbox" id="success-marketing">
@@ -44,6 +45,7 @@
       document.getElementById('pageMessage').textContent = 'Thank you for your purchase. Your payment has been processed and your order is confirmed.';
     }
 
+    // Show opt-in box only if guest checkout metadata exists
     let meta = null;
     try { meta = JSON.parse(localStorage.getItem('ckns_checkout_meta') || 'null'); } catch (e) {}
     if (meta && meta.guestEmail) {
