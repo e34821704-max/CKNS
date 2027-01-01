@@ -52,6 +52,11 @@
       border-radius: 40px; font-weight: 600; font-size: 0.88rem;
     }
     .btn-shop:hover { background: #2d3f41; }
+    .btn-pref {
+      background: #f3ede6; color: var(--ink); border: 1px solid var(--line); padding: 12px 24px;
+      border-radius: 40px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+    }
+    .btn-pref:hover { border-color: var(--accent); background: #ebe2d8; }
 
     @media (max-width: 640px) {
       .info-grid { grid-template-columns: 1fr; }
@@ -63,8 +68,8 @@
 
   <div class="header-wrap">
     <div class="container navbar">
-      <a href="index.html" class="logo">CKNS <span>realty & deco</span></a>
-      <a href="index.html" class="back-link">← Back to store</a>
+      <a href="/" class="logo">CKNS <span>realty & deco</span></a>
+      <a href="/" class="back-link">← Back to store</a>
     </div>
   </div>
 
@@ -90,7 +95,8 @@
       </div>
 
       <div class="btn-row">
-        <a href="index.html" class="btn-shop">Continue Shopping</a>
+        <a href="/" class="btn-shop">Continue Shopping</a>
+        <button class="btn-pref" onclick="toggleMarketingConsent()">Manage Email Preferences</button>
         <button class="btn-logout" onclick="logout()">Log Out</button>
       </div>
     </div>
@@ -101,13 +107,15 @@
     const SUPABASE_URL = 'https://zdnrlkuzuuhtuwecbpmt.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_uYB9WcOQnu2BxxJo9niuLQ_RbpsS3vK';
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let currentUserId = null;
 
     async function loadAccount() {
       const { data: { user } } = await supabaseClient.auth.getUser();
       if (!user) {
-        window.location.href = 'login.html';
+        window.location.href = '/login';
         return;
       }
+      currentUserId = user.id;
 
       document.getElementById('accountSubtitle').textContent = 'Signed in as ' + user.email;
       document.getElementById('pEmail').textContent = user.email;
@@ -129,9 +137,24 @@
       }
     }
 
+    async function toggleMarketingConsent() {
+      if (!currentUserId) return;
+      const currentText = document.getElementById('pUpdates').textContent;
+      const next = currentText !== 'Subscribed';
+
+      const { error } = await supabaseClient
+        .from('profiles')
+        .update({ marketing_consent: next })
+        .eq('id', currentUserId);
+
+      if (!error) {
+        document.getElementById('pUpdates').textContent = next ? 'Subscribed' : 'Not subscribed';
+      }
+    }
+
     async function logout() {
       await supabaseClient.auth.signOut();
-      window.location.href = 'index.html';
+      window.location.href = '/';
     }
 
     loadAccount();
