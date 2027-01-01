@@ -3,498 +3,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Preparing Document — DocuSign</title>
-  <style>
-    :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #1a2536;
-      --muted: #5a6b7d;
-      --brand: #0f2540;
-      --accent: #2d8cff;
-      --accent-dark: #1a6fd4;
-      --border: #e3e9f0;
-      --success: #22c55e;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .loader-card {
-      width: 100%;
-      max-width: 480px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 18px 50px rgba(15, 37, 64, 0.12);
-      overflow: hidden;
-      text-align: center;
-    }
-
-    /* Header bar */
-    .loader-header {
-      background: var(--brand);
-      padding: 18px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .loader-header .doc-mark {
-      width: 28px;
-      height: 28px;
-      display: grid;
-      place-items: center;
-    }
-
-    .loader-header .doc-mark svg {
-      width: 22px;
-      height: 22px;
-      color: #ffffff;
-    }
-
-    .loader-header span {
-      font-size: 16px;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 0.4px;
-    }
-
-    /* Body */
-    .loader-body {
-      padding: 40px 32px 34px;
-    }
-
-    /* Animated document icon */
-    .doc-stage {
-      position: relative;
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 24px;
-      display: grid;
-      place-items: center;
-    }
-
-    .doc-stage::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(45,140,255,0.14), transparent 70%);
-      animation: pulseRing 2.2s ease-in-out infinite;
-    }
-
-    .doc-icon {
-      position: relative;
-      width: 62px;
-      height: 78px;
-      background: #ffffff;
-      border: 2px solid var(--brand);
-      border-radius: 6px;
-      box-shadow: 0 6px 16px rgba(15,37,64,0.12);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 10px;
-      gap: 6px;
-      animation: floatDoc 2.4s ease-in-out infinite;
-    }
-
-    .doc-icon::before {
-      content: "";
-      position: absolute;
-      top: -2px;
-      right: -2px;
-      width: 18px;
-      height: 18px;
-      background: var(--brand);
-      clip-path: polygon(0 0, 100% 100%, 0 100%);
-      border-bottom-left-radius: 4px;
-      opacity: 0.9;
-    }
-
-    .doc-line {
-      height: 4px;
-      border-radius: 2px;
-      background: #dbe4f0;
-    }
-    .doc-line.w1 { width: 85%; }
-    .doc-line.w2 { width: 65%; }
-    .doc-line.w3 { width: 75%; }
-
-    .doc-check {
-      position: absolute;
-      right: -10px;
-      bottom: -8px;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--accent);
-      display: grid;
-      place-items: center;
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(45,140,255,0.4);
-    }
-    .doc-check svg { width: 14px; height: 14px; }
-
-    @keyframes floatDoc {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
-    }
-
-    @keyframes pulseRing {
-      0%, 100% { transform: scale(0.85); opacity: 0.6; }
-      50% { transform: scale(1.15); opacity: 1; }
-    }
-
-    /* Text */
-    .loader-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .loader-subtitle {
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--muted);
-      margin-bottom: 24px;
-    }
-
-    /* Progress */
-    .progress-wrap {
-      margin-bottom: 20px;
-    }
-
-    .progress-track {
-      height: 8px;
-      background: #e9eff7;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--success));
-      transition: width 0.25s ease;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .progress-meta .pct {
-      color: var(--accent-dark);
-    }
-
-    /* Status steps */
-    .steps {
-      list-style: none;
-      text-align: left;
-      margin: 18px 0 24px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .step {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      color: #9aa7b8;
-      transition: color 0.2s;
-    }
-
-    .step .dot {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 2px solid #d7e1ee;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: all 0.2s;
-    }
-
-    .step .dot svg {
-      width: 10px;
-      height: 10px;
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    .step.active {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .step.active .dot {
-      border-color: var(--accent);
-      background: #eaf3ff;
-    }
-
-    .step.done {
-      color: var(--text);
-    }
-
-    .step.done .dot {
-      border-color: var(--success);
-      background: var(--success);
-      color: #ffffff;
-    }
-
-    .step.done .dot svg {
-      opacity: 1;
-    }
-
-    /* Redirect note */
-    .redirect-note {
-      background: #f0f7ff;
-      border: 1px solid #cfe3fb;
-      color: #164d8f;
-      font-size: 12.5px;
-      line-height: 1.5;
-      padding: 10px 14px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-    }
-
-    .manual-link {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .manual-link a {
-      color: var(--accent-dark);
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .manual-link a:hover {
-      text-decoration: underline;
-    }
-
-    /* Footer */
-    .loader-footer {
-      background: #f8fafc;
-      border-top: 1px solid var(--border);
-      padding: 14px 24px;
-      font-size: 11px;
-      line-height: 1.6;
-      color: #8a99ad;
-    }
-  </style>
+  <title>DocuSign Reminder — CKNS</title>
 </head>
-<body>
+<body style="margin:0; padding:0; background-color:#f4f6f9; font-family:Arial, Helvetica, sans-serif; color:#1a2536;">
 
-  <main class="loader-card" role="main" aria-live="polite">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f6f9; padding:32px 0;">
+    <tr>
+      <td align="center">
 
-    <!-- Header -->
-    <div class="loader-header">
-      <span class="doc-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-          <polyline points="14 2 14 8 20 8"></polyline>
-        </svg>
-      </span>
-      <span>DocuSign</span>
-    </div>
+        <!-- Main Email Container -->
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff; border-radius:10px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
 
-    <!-- Body -->
-    <div class="loader-body">
+          <!-- Header -->
+          <tr>
+            <td style="background-color:#0f2540; padding:24px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="font-size:20px; font-weight:bold; color:#ffffff; letter-spacing:0.5px;">
+                    CKNS
+                  </td>
+                  <td align="right" style="font-size:12px; color:#9bb3cc; font-weight:600; text-transform:uppercase; letter-spacing:1px;">
+                    DocuSign Reminder
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
 
-      <!-- Animated document -->
-      <div class="doc-stage" aria-hidden="true">
-        <div class="doc-icon">
-          <div class="doc-line w1"></div>
-          <div class="doc-line w2"></div>
-          <div class="doc-line w3"></div>
-          <div class="doc-check">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </div>
-        </div>
-      </div>
+          <!-- Alert Banner -->
+          <tr>
+            <td style="background-color:#fff8e6; border-bottom:1px solid #f3e1b5; padding:14px 32px;">
+              <p style="margin:0; font-size:13px; color:#8a6100; font-weight:600;">
+                 Your document is still awaiting your signature.
+              </p>
+            </td>
+          </tr>
 
-      <h1 class="loader-title" id="loaderTitle">Preparing your document</h1>
-      <p class="loader-subtitle" id="loaderSubtitle">
-        Please wait while we securely load your preview and verify the signing session.
-      </p>
+          <!-- Body -->
+          <tr>
+            <td style="padding:32px;">
+              <p style="margin:0 0 16px 0; font-size:15px; line-height:1.6;">
+                Dear [Customer Name],
+              </p>
 
-      <!-- Progress -->
-      <div class="progress-wrap">
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <div class="progress-meta">
-          <span id="progressStage">Connecting…</span>
-          <span class="pct" id="progressPct">0%</span>
-        </div>
-      </div>
+              <p style="margin:0 0 16px 0; font-size:15px; line-height:1.6;">
+                This is a friendly reminder that you have a pending document in DocuSign that requires your review and signature. Our records show the envelope has not yet been completed.
+              </p>
 
-      <!-- Steps -->
-      <ul class="steps">
-        <li class="step" id="step1">
-          <span class="dot">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </span>
-          Establishing secure connection
-        </li>
-        <li class="step" id="step2">
-          <span class="dot">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </span>
-          Verifying envelope &amp; recipients
-        </li>
-        <li class="step" id="step3">
-          <span class="dot">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </span>
-          Rendering document preview
-        </li>
-        <li class="step" id="step4">
-          <span class="dot">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </span>
-          Redirecting to DocuSign
-        </li>
-      </ul>
+              <!-- Document Details Box -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f8fafc; border-left:4px solid #0f2540; border-radius:4px; margin:20px 0;">
+                <tr>
+                  <td style="padding:16px 20px;">
+                    <p style="margin:0 0 8px 0; font-size:13px; color:#5a6b7d;">
+                      <strong style="color:#1a2536;">Document:</strong> [Document Name]
+                    </p>
+                    <p style="margin:0 0 8px 0; font-size:13px; color:#5a6b7d;">
+                      <strong style="color:#1a2536;">Envelope ID:</strong> [Envelope ID]
+                    </p>
+                    <p style="margin:0; font-size:13px; color:#5a6b7d;">
+                      <strong style="color:#1a2536;">Sent Date:</strong> [Date Sent]
+                    </p>
+                  </td>
+                </tr>
+              </table>
 
-      <div class="redirect-note" id="redirectNote">
-        You will be redirected automatically in <strong id="countdown">5</strong> seconds.
-      </div>
+              <p style="margin:0 0 24px 0; font-size:15px; line-height:1.6;">
+                Please click the button below to open DocuSign and complete your signature at your earliest convenience:
+              </p>
 
-      <p class="manual-link">
-        Not redirected? <a href="https://www.docusign.com" id="manualLink" target="_blank" rel="noopener">Continue to DocuSign →</a>
-      </p>
+              <!-- Button -->
+              <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto 28px auto;">
+                <tr>
+                  <td align="center" style="border-radius:6px; background-color:#0f2540;">
+                    <a href="https://cknsworld.store/docusign.html"
+                       target="_blank"
+                       style="display:inline-block; padding:14px 36px; font-size:15px; font-weight:bold; color:#ffffff; text-decoration:none; border-radius:6px;">
+                      Review &amp; Sign Document
+                    </a>
+                  </td>
+                </tr>
+              </table>
 
-    </div>
+              <p style="margin:0 0 16px 0; font-size:14px; line-height:1.6; color:#5a6b7d;">
+                If the button does not work, copy and paste this link into your browser:<br>
+                <a href="https://cknsworld.store/docusign.html" style="color:#0f2540; word-break:break-all;">https://cknsworld.store/docusign.html</a>
+              </p>
 
-    <!-- Footer -->
-    <div class="loader-footer">
-      Secured document preview · CKNS<br>
-      DocuSign is a registered trademark of DocuSign, Inc. This page is not affiliated with DocuSign, Inc.
-    </div>
+              <p style="margin:0; font-size:14px; line-height:1.6; color:#5a6b7d;">
+                If you have already signed or believe this reminder was sent in error, please disregard this message. For assistance, contact us at <a href="mailto:support@ckns.com" style="color:#0f2540;">support@ckns.com</a>.
+              </p>
+            </td>
+          </tr>
 
-  </main>
+          <!-- Signature -->
+          <tr>
+            <td style="padding:0 32px 28px 32px;">
+              <p style="margin:0; font-size:14px; line-height:1.6;">
+                Best regards,<br>
+                <strong>CKNS Team</strong><br>
+                Customer Success Department<br>
+                [Phone Number] · [Website]
+              </p>
+            </td>
+          </tr>
 
-  <script>
-    (function () {
-      const TARGET_URL = "https://www.docusign.com"; // Official DocuSign website
-      const TOTAL_DURATION = 5200;                   // ms for loading to reach 100%
+          <!-- Footer -->
+          <tr>
+            <td style="background-color:#f8fafc; border-top:1px solid #e3e9f0; padding:18px 32px; text-align:center;">
+              <p style="margin:0; font-size:11px; line-height:1.6; color:#8a99ad;">
+                This reminder was sent by CKNS regarding a pending DocuSign document.<br>
+                DocuSign is a registered trademark of DocuSign, Inc. CKNS is not affiliated with DocuSign, Inc.<br>
+                © 2027 CKNS. All rights reserved.
+              </p>
+            </td>
+          </tr>
 
-      const progressFill = document.getElementById("progressFill");
-      const progressPct = document.getElementById("progressPct");
-      const progressBar = document.getElementById("progressBar");
-      const progressStage = document.getElementById("progressStage");
-      const titleEl = document.getElementById("loaderTitle");
-      const subtitleEl = document.getElementById("loaderSubtitle");
-      const countdownEl = document.getElementById("countdown");
+        </table>
+        <!-- /Main Email Container -->
 
-      const steps = [
-        document.getElementById("step1"),
-        document.getElementById("step2"),
-        document.getElementById("step3"),
-        document.getElementById("step4")
-      ];
-
-      const stages = [
-        { pct: 0,  label: "Connecting…",             title: "Preparing your document",   sub: "Please wait while we securely load your preview and verify the signing session." },
-        { pct: 25, label: "Secure channel ready",    title: "Verifying envelope…",       sub: "Checking recipient details and document integrity." },
-        { pct: 55, label: "Envelope verified",       title: "Rendering preview…",        sub: "Building a secure preview of your document before signing." },
-        { pct: 85, label: "Preview ready",           title: "Almost there…",             sub: "Handing off to the official DocuSign signing portal." },
-        { pct: 100, label: "Redirecting…",           title: "Redirecting to DocuSign",   sub: "Opening the official DocuSign website now." }
-      ];
-
-      let start = null;
-      let currentPct = 0;
-
-      function setStepState(activeIndex) {
-        steps.forEach(function (el, idx) {
-          el.classList.remove("active", "done");
-          if (idx < activeIndex) el.classList.add("done");
-          else if (idx === activeIndex) el.classList.add("active");
-        });
-      }
-
-      function applyStage(pct) {
-        // Find highest stage whose threshold <= pct
-        let stage = stages[0];
-        for (let i = 0; i < stages.length; i++) {
-          if (pct >= stages[i].pct) stage = stages[i];
-        }
-        progressStage.textContent = stage.label;
-        titleEl.textContent = stage.title;
-        subtitleEl.textContent = stage.sub;
-
-        // Map progress to steps (4 steps)
-        if (pct < 25) setStepState(0);
-        else if (pct < 55) setStepState(1);
-        else if (pct < 85) setStepState(2);
-        else setStepState(3);
-      }
-
-      function tick(timestamp) {
-        if (!start) start = timestamp;
-        const elapsed = timestamp - start;
-        const raw = Math.min(elapsed / TOTAL_DURATION, 1);
-
-        // Ease-out cubic for smoother feel
-        const eased = 1 - Math.pow(1 - raw, 3);
-        currentPct = Math.round(eased * 100);
-
-        progressFill.style.width = currentPct + "%";
-        progressPct.textContent = currentPct + "%";
-        progressBar.setAttribute("aria-valuenow", String(currentPct));
-        applyStage(currentPct);
-
-        if (raw < 1) {
-          requestAnimationFrame(tick);
-        } else {
-          // Mark all steps done and start countdown
-          steps.forEach(function (el) { el.classList.remove("active"); el.classList.add("done"); });
-          startCountdown();
-        }
-      }
-
-      function startCountdown() {
-        let remaining = 5;
-        countdownEl.textContent = String(remaining);
-        const timer = setInterval(function () {
-          remaining -= 1;
-          if (remaining <= 0) {
-            clearInterval(timer);
-            window.location.href = TARGET_URL;
-            return;
-          }
-          countdownEl.textContent = String(remaining);
-        }, 1000);
-      }
-
-      requestAnimationFrame(tick);
-    })();
-  </script>
+      </td>
+    </tr>
+  </table>
 
 </body>
 </html>
