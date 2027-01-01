@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Custom Order · CKNS</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e2b2c'/><text x='50' y='55' font-family='Georgia, serif' font-size='45' fill='%239b7b5c' font-weight='bold' text-anchor='middle' dominant-baseline='middle'>C</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
@@ -26,12 +27,31 @@
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
     .form-group textarea { resize: vertical; min-height: 120px; }
+
+    /* Optional marketing opt-in */
+    .marketing-box {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: #faf9f7; border: 1px solid var(--line); border-radius: 10px;
+      padding: 14px 16px; margin-bottom: 24px;
+      font-size: 0.85rem; color: #444; line-height: 1.45; cursor: pointer;
+    }
+    .marketing-box input {
+      margin-top: 3px; width: 16px; height: 16px;
+      accent-color: var(--ink); flex-shrink: 0; cursor: pointer;
+    }
+
     .btn-submit {
       width: 100%; padding: 18px; background: var(--ink); color: white; border: none; border-radius: 40px;
       font-size: 1rem; font-weight: 500; cursor: pointer; transition: all 0.25s; display: flex; align-items: center; justify-content: center; gap: 10px;
     }
     .btn-submit:hover { background: #2d3f41; transform: translateY(-2px); box-shadow: 0 10px 20px -8px rgba(30,43,44,0.5); }
     .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); text-decoration: none; font-weight: 500; margin-bottom: 20px; }
+
+    @media (max-width: 600px) {
+      .container { padding: 36px 18px; }
+      .form-card { padding: 24px; }
+      .header h1 { font-size: 2.2rem; }
+    }
   </style>
 </head>
 <body>
@@ -46,6 +66,7 @@
         <!-- FormSubmit configuration -->
         <input type="hidden" name="_subject" value="New CKNS Custom Order Request!">
         <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://cknsworld.store/success?method=invoice">
         
         <div class="form-group">
           <label>Full Name</label>
@@ -73,6 +94,13 @@
           <label>Specific Details / Sizing / Colors</label>
           <textarea name="details" required placeholder="Please describe your vision, including dimensions, colors, and materials..."></textarea>
         </div>
+
+        <!-- Optional marketing opt-in: unchecked by default, non-mandatory -->
+        <label class="marketing-box">
+          <input type="checkbox" name="marketing_optin" value="yes">
+          <span>I would like to receive CKNS product updates, new arrivals, and promotional emails. I understand I can unsubscribe at any time. (Optional)</span>
+        </label>
+
         <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Submit Request</button>
       </form>
     </div>
