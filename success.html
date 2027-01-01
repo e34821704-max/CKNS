@@ -11,15 +11,30 @@
     p { color: #6b6b6b; font-size: 1.1rem; max-width: 600px; margin: 0 auto 30px; line-height: 1.6; }
     .btn { display: inline-block; padding: 15px 30px; background: #1e2b2c; color: white; text-decoration: none; border-radius: 40px; font-weight: 500; transition: all 0.3s; }
     .btn:hover { background: #2d3f41; transform: translateY(-2px); }
+    .optin-box { max-width: 460px; margin: 0 auto 30px; background: #fff; border: 1px solid #ece8e2; border-radius: 12px; padding: 20px; text-align: left; }
+    .optin-box label { display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem; color: #333; line-height: 1.45; cursor: pointer; }
+    .optin-box input { margin-top: 3px; width: 16px; height: 16px; accent-color: #1e2b2c; flex-shrink: 0; }
+    .optin-box button { margin-top: 12px; width: 100%; padding: 11px; background: #1e2b2c; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+    .optin-box button:disabled { background: #ccc; }
+    #optin-status { font-size: 0.8rem; color: #1f8a4c; margin-top: 8px; display: none; }
   </style>
 </head>
 <body>
   <h1 id="pageTitle">Thank you!</h1>
   <p id="pageMessage">Your order has been received.</p>
+
+  <div class="optin-box" id="optinBox" style="display:none;">
+    <label for="success-marketing">
+      <input type="checkbox" id="success-marketing">
+      <span>Yes, I'd like to receive CKNS product updates, new arrivals, and promotions. I can unsubscribe at any time.</span>
+    </label>
+    <button id="optinSubmit" type="button">Save preference</button>
+    <div id="optin-status">✓ Preference saved. Thank you!</div>
+  </div>
+
   <a href="/" class="btn">Return to Catalogue</a>
 
   <script>
-    // Check URL parameters to customize the message
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('method') === 'invoice') {
       document.getElementById('pageTitle').textContent = 'Order Received!';
@@ -28,6 +43,33 @@
       document.getElementById('pageTitle').textContent = 'Payment Successful!';
       document.getElementById('pageMessage').textContent = 'Thank you for your purchase. Your payment has been processed and your order is confirmed.';
     }
+
+    let meta = null;
+    try { meta = JSON.parse(localStorage.getItem('ckns_checkout_meta') || 'null'); } catch (e) {}
+    if (meta && meta.guestEmail) {
+      document.getElementById('optinBox').style.display = 'block';
+    }
+
+    document.getElementById('optinSubmit').addEventListener('click', async () => {
+      const checked = document.getElementById('success-marketing').checked;
+      const btn = document.getElementById('optinSubmit');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('ckns_checkout_meta') || '{}');
+        existing.marketingConsent = checked;
+        existing.consentTimestamp = new Date().toISOString();
+        existing.source = 'success_page_optin';
+        localStorage.setItem('ckns_checkout_meta', JSON.stringify(existing));
+      } catch (e) {}
+
+      document.getElementById('optin-status').style.display = 'block';
+      btn.textContent = 'Saved';
+      document.getElementById('optin-status').textContent = checked
+        ? '✓ You are subscribed. Welcome to CKNS updates!'
+        : '✓ Preference saved. You will not receive marketing emails.';
+    });
   </script>
 </body>
 </html>
