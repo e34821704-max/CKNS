@@ -484,7 +484,7 @@
         </div>
 
         <div class="header-icons">
-          <a href="login.html" id="accountBtn"><i class="far fa-user"></i> <span id="accountText">Account</span></a>
+          <a href="/login" id="accountBtn"><i class="far fa-user"></i> <span id="accountText">Account</span></a>
           <button class="cart-trigger" id="cartToggle">
             <i class="fas fa-shopping-bag"></i> Cart
             <span class="cart-count" id="cartCount">0</span>
@@ -500,8 +500,8 @@
         <a data-cat="Floors">Floors</a>
         <a data-cat="Lights">Lights</a>
         <a data-cat="Kids Deco">Kids Deco</a>
-        <a href="custom-order.html" style="color: var(--red);">Custom Orders</a>
-        <a href="feedback.html">Reviews</a>
+        <a href="/custom-order" style="color: var(--red);">Custom Orders</a>
+        <a href="/feedback">Reviews</a>
       </div>
     </div>
   </div>
@@ -589,16 +589,16 @@
       <ul>
         <li><a href="#">About CKNS</a></li>
         <li><a href="#">Our process</a></li>
-        <li><a href="feedback.html">Customer Feedback</a></li>
+        <li><a href="/feedback">Customer Feedback</a></li>
         <li><a href="#">Careers</a></li>
       </ul>
     </div>
     <div>
       <h4>Legal & Support</h4>
       <ul>
-        <li><a href="privacy.html">Privacy Policy</a></li>
-        <li><a href="terms.html">Terms & Conditions</a></li>
-        <li><a href="feedback.html">Leave Feedback</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms & Conditions</a></li>
+        <li><a href="/feedback">Leave Feedback</a></li>
         <li><a href="mailto:info@cknsworld.store">info@cknsworld.store</a></li>
         <li>
           <a class="wa-link" href="https://wa.me/18572689887?text=Hello%20CKNS%2C%20I%20have%20a%20question%20about%20your%20products." target="_blank" rel="noopener">
@@ -610,7 +610,7 @@
     <div class="copyright">
       © 2025–2026 CKNS real estate & deco planning. All rights reserved.
       <br><br>
-      <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="feedback.html">Feedback</a> · <a href="/">Home</a>
+      <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/feedback">Feedback</a> · <a href="/">Home</a>
     </div>
   </footer>
 
@@ -685,7 +685,7 @@
         return `
           <div class="product-card" data-id="${product.id}" data-brand="${product.brand}" data-name="${product.name}" data-price="${sizes[0].price}" data-size="${sizes[0].name}" data-img="${product.img}" data-category="${product.category}">
 
-            <a class="product-img" href="product.html?id=${product.id}" style="background-image: url('${product.img}');">
+            <a class="product-img" href="/product?id=${product.id}" style="background-image: url('${product.img}');">
               <div class="badge-container">
                 ${product.badge ? `<span class="product-badge new">${product.badge}</span>` : ''}
                 <span class="product-badge">${discount}</span>
@@ -693,7 +693,7 @@
             </a>
 
             <div class="product-info">
-              <a class="product-name" href="product.html?id=${product.id}">${product.brand} ${product.name}</a>
+              <a class="product-name" href="/product?id=${product.id}">${product.brand} ${product.name}</a>
 
               <div class="price-row">
                 <span class="price-current">$${sizes[0].price.toFixed(2)}</span>
