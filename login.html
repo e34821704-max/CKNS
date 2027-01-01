@@ -88,11 +88,11 @@
         </div>
       </div>
 
-      <!-- CONSENT: terms required, marketing OPTIONAL and unchecked by default -->
+      <!-- CONSENT: Terms REQUIRED, Marketing OPTIONAL & unchecked by default -->
       <div id="consent-box" style="display:none;">
         <label class="checkbox-box">
-          <input type="checkbox" id="terms-check">
-          <span>I agree to the <a href="/terms" target="_blank">Terms & Conditions</a> and <a href="/privacy" target="_blank">Privacy Policy</a>.</span>
+          <input type="checkbox" id="terms-check" required>
+          <span>I agree to the <a href="/terms" target="_blank">Terms & Conditions</a> and <a href="/privacy" target="_blank">Privacy Policy</a>. *</span>
         </label>
 
         <label class="checkbox-box" for="updates-check">
@@ -128,7 +128,23 @@
       document.getElementById('pw-strength').style.display = isLoginMode ? 'none' : 'flex';
       document.getElementById('error-msg').style.display = 'none';
       document.getElementById('success-msg').style.display = 'none';
+
+      // Enforce Terms compulsory state when switching to Sign Up
+      if (!isLoginMode) {
+        document.getElementById('terms-check').checked = false;
+        document.getElementById('updates-check').checked = false;
+        document.getElementById('submit-btn').disabled = true;
+      } else {
+        document.getElementById('submit-btn').disabled = false;
+      }
     }
+
+    // Enable/disable Sign Up button based on compulsory Terms checkbox
+    document.getElementById('terms-check').addEventListener('change', (e) => {
+      if (!isLoginMode) {
+        document.getElementById('submit-btn').disabled = !e.target.checked;
+      }
+    });
 
     document.getElementById('password').addEventListener('input', (e) => {
       if (isLoginMode) return;
@@ -234,10 +250,15 @@
           const terms = document.getElementById('terms-check').checked;
           const updates = document.getElementById('updates-check').checked; // unchecked by default
 
+          if (!terms) {
+            errorEl.textContent = 'You must accept the Terms & Conditions and Privacy Policy.';
+            errorEl.style.display = 'block';
+            errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            throw new Error('You must accept the Terms & Conditions and Privacy Policy.');
+          }
           if (!name || !phone || !address || !country || !dob || !username) throw new Error('Please fill in all required fields.');
           if (!validatePassword(password)) throw new Error('Password must be at least 8 characters and include uppercase, lowercase, and a number.');
           if (password !== confirmPw) throw new Error('Passwords do not match.');
-          if (!terms) throw new Error('You must accept the Terms & Conditions and Privacy Policy.');
 
           const { data, error } = await supabaseClient.auth.signUp({
             email, password,
@@ -280,6 +301,9 @@
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = isLoginMode ? 'Login' : 'Sign Up';
+        if (!isLoginMode) {
+          submitBtn.disabled = !document.getElementById('terms-check').checked;
+        }
       }
     });
   </script>
