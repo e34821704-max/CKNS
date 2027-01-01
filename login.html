@@ -88,9 +88,17 @@
         </div>
       </div>
 
+      <!-- CONSENT: terms required, marketing OPTIONAL and unchecked by default -->
       <div id="consent-box" style="display:none;">
-        <label class="checkbox-box"><input type="checkbox" id="terms-check"><span>I agree to the <a href="terms.html" target="_blank">Terms & Conditions</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.</span></label>
-        <label class="checkbox-box"><input type="checkbox" id="updates-check" checked><span>Yes, send me CKNS product updates, new arrivals, and promotions.</span></label>
+        <label class="checkbox-box">
+          <input type="checkbox" id="terms-check">
+          <span>I agree to the <a href="terms.html" target="_blank">Terms & Conditions</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.</span>
+        </label>
+
+        <label class="checkbox-box" for="updates-check">
+          <input type="checkbox" id="updates-check">
+          <span>I would like to receive CKNS product updates, new arrivals, and promotional emails. I understand I can unsubscribe at any time.</span>
+        </label>
       </div>
 
       <button type="submit" class="btn-login" id="submit-btn">Login</button>
@@ -224,7 +232,7 @@
           const username = document.getElementById('reg-username').value.trim();
           const confirmPw = document.getElementById('confirm-password').value;
           const terms = document.getElementById('terms-check').checked;
-          const updates = document.getElementById('updates-check').checked;
+          const updates = document.getElementById('updates-check').checked; // unchecked by default
 
           if (!name || !phone || !address || !country || !dob || !username) throw new Error('Please fill in all required fields.');
           if (!validatePassword(password)) throw new Error('Password must be at least 8 characters and include uppercase, lowercase, and a number.');
