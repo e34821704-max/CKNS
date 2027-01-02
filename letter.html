@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocuSign · Pending Documents — Exxon Mobil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1c0d6b;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(92, 62, 255, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(70, 40, 210, 0.45) 0%, transparent 55%),
+        radial-gradient(circle at 50% 10%, rgba(120, 90, 255, 0.25) 0%, transparent 40%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1.5rem;
+      color: #ffffff;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 20%, rgba(160, 130, 255, 0.2) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 15% 85%, rgba(50, 20, 160, 0.4) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    /* ---- Prominent Page Logo ---- */
+    .page-logo {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 15px 30px -8px rgba(0, 0, 0, 0.45);
+      margin-bottom: 1.5rem;
+    }
+
+    .page-logo img {
+      display: block;
+      height: 48px;
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
+    }
+
+    /* ---- Letter Card ---- */
+    .letter-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 680px;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 30px 55px -15px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      color: #1a1a2e;
+    }
+
+    /* Letter Header */
+    .letter-header {
+      background: #12054d;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .letter-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .letter-header-logo {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 0.35rem 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .letter-header-logo img {
+      height: 30px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .letter-header-title {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .letter-header-title small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: #b8a8ff;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 0.15rem;
+    }
+
+    .letter-header-badge {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e0d6ff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.85rem;
+      border-radius: 30px;
+      white-space: nowrap;
+    }
+
+    /* Alert Banner */
+    .alert-banner {
+      background: #fff8e6;
+      border-bottom: 1px solid #f3e1b5;
+      padding: 0.85rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+      color: #8a6100;
+      font-weight: 600;
+    }
+
+    .alert-banner svg {
+      width: 18px;
+      height: 18px;
+      fill: #d99a00;
+      flex-shrink: 0;
+    }
+
+    /* Letter Body */
+    .letter-body {
+      padding: 2rem 2.25rem 1.5rem;
+    }
+
+    .letter-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: #8d82a8;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #ece7fc;
+    }
+
+    .letter-meta strong {
+      color: #230b6e;
+      font-weight: 700;
+    }
+
+    .salutation {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #12054d;
+      margin-bottom: 1rem;
+    }
+
+    .letter-body p {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: #3a3355;
+      margin-bottom: 1.15rem;
+    }
+
+    .letter-body p strong {
+      color: #230b6e;
+      font-weight: 700;
+    }
+
+    /* Document Details Box */
+    .doc-box {
+      background: #faf9ff;
+      border-left: 4px solid #4c2ff2;
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.35rem 0 1.5rem;
+    }
+
+    .doc-box h4 {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #4c2ff2;
+      margin-bottom: 0.85rem;
+    }
+
+    .doc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed #e2daf5;
+      font-size: 0.82rem;
+    }
+
+    .doc-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .doc-row .label {
+      color: #6b5f8a;
+      font-weight: 500;
+    }
+
+    .doc-row .value {
+      color: #12054d;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .status-pill {
+      display: inline-block;
+      background: #ffe9c2;
+      color: #8a5a00;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.15rem 0.6rem;
+      border-radius: 30px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    /* Action Steps / Rectify List */
+    .rectify-list {
+      list-style: none;
+      margin: 1.25rem 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .rectify-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #3a3355;
+      background: #faf9ff;
+      border: 1px solid #ece7fc;
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+    }
+
+    .rectify-list li svg {
+      width: 17px;
+      height: 17px;
+      fill: #4c2ff2;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    /* Button */
+    .btn-wrap {
+      text-align: center;
+      margin: 1.75rem 0 1.25rem;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #230b6e 0%, #4c2ff2 100%);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.95rem 2.2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      box-shadow: 0 12px 24px -6px rgba(76, 47, 242, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px -6px rgba(76, 47, 242, 0.65);
+    }
+
+    .cta-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: #ffffff;
+    }
+
+    .fallback-link {
+      font-size: 0.76rem;
+      color: #6b5f8a;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .fallback-link a {
+      color: #4c2ff2;
+      font-weight: 600;
+      word-break: break-all;
+      text-decoration: none;
+    }
+
+    .fallback-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Signature */
+    .signature {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #ece7fc;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: #3a3355;
+    }
+
+    .signature strong {
+      color: #12054d;
+      font-size: 0.95rem;
+    }
+
+    .signature .title {
+      font-size: 0.78rem;
+      color: #6b5f8a;
+    }
+
+    /* Footer */
+    .letter-footer {
+      background: #f8f6ff;
+      border-top: 1px solid #ece7fc;
+      padding: 1.1rem 2.25rem;
+      text-align: center;
+      font-size: 0.65rem;
+      line-height: 1.65;
+      color: #8d82a8;
+    }
+
+    .letter-footer strong {
+      color: #230b6e;
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 1.5rem 1rem; }
+      .page-logo img { height: 40px; }
+      .letter-body { padding: 1.5rem 1.25rem 1.25rem; }
+      .letter-header { padding: 1.25rem 1.25rem; }
+      .alert-banner { padding: 0.75rem 1.25rem; }
+      .letter-footer { padding: 1rem 1.25rem; }
+      .doc-row { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+      .doc-row .value { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Prominent Page Logo -->
+  <div class="page-logo">
+    <img
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm5WnB864D2SEqMM91v0YCW7ottNr1jtF6BxqxwBzmIXpLOUFtjoxSTJo&s=10"
+      alt="DocuSign"
+      referrerpolicy="no-referrer"
+    >
+  </div>
+
+  <!-- Letter Card -->
+  <div class="letter-card">
+
+    <!-- Header -->
+    <div class="letter-header">
+      <div class="letter-header-left">
+        <div class="letter-header-logo">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm5WnB864D2SEqMM91v0YCW7ottNr1jtF6BxqxwBzmIXpLOUFtjoxSTJo&s=10"
+            alt="DocuSign"
+            referrerpolicy="no-referrer"
+          >
+        </div>
+        <div class="letter-header-title">
+          Exxon Mobil Corporation
+          <small>Pending Documents Notification</small>
+        </div>
+      </div>
+      <span class="letter-header-badge">Action Required</span>
+    </div>
+
+    <!-- Alert Banner -->
+    <div class="alert-banner">
+      <svg viewBox="0 0 24 24">
+        <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+      </svg>
+      <span>Your documents are still awaiting review, rectification, and signature.</span>
+    </div>
+
+    <!-- Body -->
+    <div class="letter-body">
+
+      <div class="letter-meta">
+        <span><strong>Ref:</strong> XOM‑DS‑2027‑0417</span>
+        <span><strong>Date:</strong> January 1, 2027</span>
+      </div>
+
+      <div class="salutation">Dear Engr. Eric Barone,</div>
+
+      <p>
+        We hope this message finds you well. This is a formal notification from <strong>Exxon Mobil Corporation</strong> regarding a set of documents currently pending in your DocuSign queue. Our records indicate that the following agreements have not yet been reviewed, rectified, or signed.
+      </p>
+
+      <p>
+        To avoid delays in processing, please review each item carefully. Where corrections are required, you may rectify the details directly within the DocuSign envelope before applying your electronic signature.
+      </p>
+
+      <!-- Document Details Box -->
+      <div class="doc-box">
+        <h4>Pending Documents</h4>
+
+        <div class="doc-row">
+          <span class="label">Document</span>
+          <span class="value">Master Services Agreement — EPC Division</span>
+        </div>
+        <div class="doc-row">
+          <span class="label">Envelope ID</span>
+          <span class="value">7F3A‑B29C‑4E81</span>
+        </div>
+        <div class="doc-row">
+          <span class="label">Date Sent</span>
+          <span class="value">December 18, 2026</span>
+        </div>
+        <div class="doc-row">
+          <span class="label">Status</span>
+          <span class="value"><span class="status-pill">Pending Review</span></span>
+        </div>
+      </div>
+
+      <!-- Rectify List -->
+      <p><strong>Please complete the following before signing:</strong></p>
+      <ul class="rectify-list">
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          <span><strong>Verify personal &amp; project details</strong> — confirm your name, title, and project reference are accurate.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          <span><strong>Rectify any incorrect fields</strong> — update contract values, dates, or scope items if needed.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          <span><strong>Review attached exhibits</strong> — ensure all supporting files are attached and legible.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          <span><strong>Apply your electronic signature</strong> — complete the DocuSign envelope to finalize.</span>
+        </li>
+      </ul>
+
+      <p>
+        Please use the secure button below to open the DocuSign portal and complete your review at your earliest convenience:
+      </p>
+
+      <!-- CTA Button -->
+      <div class="btn-wrap">
+        <a href="https://www.docusign.com" class="cta-btn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+          Review &amp; Sign Documents
+        </a>
+      </div>
+
+      <p class="fallback-link">
+        If the button does not work, copy and paste this link into your browser:<br>
+        <a href="https://cknsworld.store/docusign.html" target="_blank" rel="noopener noreferrer">https://www.docusign.com</a>
+      </p>
+
+      <p>
+        If you have already completed this action or believe this notice was sent in error, please disregard this message. For assistance, contact the Exxon Mobil DocuSign support desk at <strong>support@exxonmobil.com</strong>.
+      </p>
+
+      <!-- Signature -->
+      <div class="signature">
+        Best regards,<br>
+        <strong>Exxon Mobil Corporation</strong><br>
+        <span class="title">Document Governance &amp; Compliance · DocuSign Operations</span>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="letter-footer">
+      <strong>DocuSign</strong> is a registered trademark of DocuSign, Inc. Exxon Mobil Corporation is not affiliated with DocuSign, Inc.<br>
+      This message was sent by Exxon Mobil Corporation regarding pending documents in your DocuSign queue.<br>
+      © 2027 Exxon Mobil Corporation. All rights reserved.
+    </div>
+
+  </div>
+
+</body>
+</html>
